@@ -581,7 +581,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         <ul class="evid" id="evid"></ul>
         <p class="evclose" id="evclose" hidden></p>
         <div class="acts">
-          <a class="btn" id="resbtn" href="resume.pdf?v=20260901" download="김다연_이력서.pdf"><svg class="ic"><use href="#i-down"/></svg>이력서 PDF</a>
+          <a class="btn" id="resbtn" href="resume.pdf?v=20261207" download="김다연_이력서.pdf"><svg class="ic"><use href="#i-down"/></svg>이력서 PDF</a>
           <a class="btn line" href="mailto:abcde0405@naver.com"><svg class="ic"><use href="#i-mail"/></svg>abcde0405@naver.com</a>
         </div>
       </div>
@@ -742,8 +742,8 @@ p,li,dd,figcaption{text-wrap:pretty}
       <div class="sb">
         <a class="mailbig" href="mailto:abcde0405@naver.com">abcde0405@naver.com</a>
         <div class="clinks">
-          <a href="resume.pdf?v=20260901" download="김다연_이력서.pdf"><span><b>이력서</b></span><svg class="ic"><use href="#i-down"/></svg></a>
-          <a href="career.pdf?v=20260901" download="김다연_경력기술서.pdf"><span><b>경력기술서</b></span><svg class="ic"><use href="#i-down"/></svg></a>
+          <a href="resume.pdf?v=20261207" download="김다연_이력서.pdf"><span><b>이력서</b></span><svg class="ic"><use href="#i-down"/></svg></a>
+          <a href="career.pdf?v=20261207" download="김다연_경력기술서.pdf"><span><b>경력기술서</b></span><svg class="ic"><use href="#i-down"/></svg></a>
           <a class="ext" href="https://github.com/Kim-Da-yeon" target="_blank" rel="noopener"><span><b>GitHub</b><span>github.com/Kim-Da-yeon</span></span><svg class="ic"><use href="#i-ext"/></svg></a>
         </div>
       </div>
@@ -1810,8 +1810,8 @@ function applyRole(){
   document.querySelectorAll('#roles a').forEach(a=>a.classList.toggle('on',a.dataset.r===ROLE));
   document.querySelectorAll('a[download]').forEach(a=>{
     const f=a.getAttribute('download')||'';
-    if(f.includes('이력서')) a.href=ROOT+RC.res+'?v=20260914';
-    if(f.includes('경력기술서')) a.href=ROOT+RC.car+'?v=20260914';
+    if(f.includes('이력서')) a.href=ROOT+RC.res+'?v=20261207';
+    if(f.includes('경력기술서')) a.href=ROOT+RC.car+'?v=20261207';
   });
 }
 
