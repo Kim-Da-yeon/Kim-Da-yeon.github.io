@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
-"""index.html 하나로 직무별 폴더(ml/ nlp/ ds/ av/ ai-engineer/)의 index.html을 재생성합니다.
+"""index.html 하나로 직무별 폴더(ml/ ds/ ai-engineer/)의 index.html을 재생성합니다.
 사용: 저장소 루트에서  python build_roles.py
-루트 index.html을 고친 뒤 이 스크립트만 다시 돌리면 4개 폴더가 갱신됩니다."""
+2026-12-07 직무 3개로 축소: 루트 = AI Engineer(기본), ds/ = Data Scientist, ml/ = ML Researcher.
+예전 주소 nlp/ · av/ 는 이미 보낸 링크가 깨지지 않도록 ai-engineer/ 로 넘기는 안내 페이지로 만듭니다."""
 import os, re, io
 
 ROLES = {
     'ml':  {'name': 'ML Researcher',              'card': 'ML Researcher'},
-    'nlp': {'name': 'NLP · LLM Engineer',         'card': 'NLP · LLM Engineer · RAG'},
     'ds':  {'name': 'Data Scientist',             'card': 'Data Scientist · 데이터 분석'},
-    'av':  {'name': '자율주행 Research Engineer', 'card': '자율주행 · Research Engineer'},
     'cj':  {'name': 'AI Engineer', 'card': 'AI Engineer · Language AI', 'dir': 'ai-engineer'},
 }
 
@@ -21,10 +20,10 @@ for key, r in ROLES.items():
     # 1) 직무 고정 메타 (JS가 이 값을 읽어 ?role= 없이도 해당 직무로 렌더링)
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="role" content="%s">' % key, 1)
     # 2) 탭 제목 · OG · 상단 브랜드 · ID카드 부제
-    s = s.replace('<title>김다연 · Data Scientist · ML Researcher</title>', '<title>김다연 · %s</title>' % r['name'], 1)
-    s = s.replace('<meta property="og:title" content="김다연 · Data Scientist · ML Researcher">', '<meta property="og:title" content="김다연 · %s">' % r['name'], 1)
-    s = s.replace('<meta name="description" content="김다연 · Data Scientist · ML Researcher —', '<meta name="description" content="김다연 · %s —' % r['name'], 1)
-    s = s.replace('<em>Data Scientist · ML Researcher</em></a>', '<em>%s</em></a>' % r['name'], 1)
+    s = s.replace('<title>김다연 · AI Engineer</title>', '<title>김다연 · %s</title>' % r['name'], 1)
+    s = s.replace('<meta property="og:title" content="김다연 · AI Engineer">', '<meta property="og:title" content="김다연 · %s">' % r['name'], 1)
+    s = s.replace('<meta name="description" content="김다연 · AI Engineer —', '<meta name="description" content="김다연 · %s —' % r['name'], 1)
+    s = s.replace('<em>AI Engineer</em></a>', '<em>%s</em></a>' % r['name'], 1)
     s = s.replace('<link rel="canonical" href="https://kim-da-yeon.github.io/">', '<link rel="canonical" href="https://kim-da-yeon.github.io/%s/">' % d, 1)
     s = s.replace('<meta property="og:url" content="https://kim-da-yeon.github.io/">', '<meta property="og:url" content="https://kim-da-yeon.github.io/%s/">' % d, 1)
     # 2.5) 정적 자산(HTML에 직접 쓴 assets/ 경로)은 직무 폴더에서 한 단계 위를 가리키도록.
@@ -35,3 +34,17 @@ for key, r in ROLES.items():
     os.makedirs(os.path.join(here, d), exist_ok=True)
     io.open(os.path.join(here, d, 'index.html'), 'w', encoding='utf-8').write(s)
     print('wrote %s/index.html' % d)
+
+# 4) 합쳐진 예전 직무 주소 → AI Engineer 페이지로 이동
+REDIRECT = """<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>김다연 · AI Engineer</title>
+<link rel="canonical" href="https://kim-da-yeon.github.io/ai-engineer/">
+<meta http-equiv="refresh" content="0; url=../ai-engineer/">
+<script>location.replace('../ai-engineer/'+location.hash)</script>
+</head><body><a href="../ai-engineer/">AI Engineer 페이지로 이동</a></body></html>
+"""
+for d in ('nlp', 'av'):
+    os.makedirs(os.path.join(here, d), exist_ok=True)
+    io.open(os.path.join(here, d, 'index.html'), 'w', encoding='utf-8').write(REDIRECT)
+    print('wrote %s/index.html (redirect)' % d)
