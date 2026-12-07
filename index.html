@@ -430,6 +430,11 @@ html{scrollbar-color:var(--base-2) var(--bg)}
 .panel-foot{font-size:13px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);line-height:1.6}
 .panel .plate{border:1px solid var(--grid);border-radius:4px;overflow:hidden}
 .panel .plate img{width:100%}
+.guide+.guide{margin-top:18px}
+.guide-h{display:flex;align-items:baseline;gap:10px;font-size:13.5px;margin-bottom:8px;color:var(--ink-2)}
+.guide-h b{color:var(--ink);font-weight:600}
+.guide-h a{margin-left:auto;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.guide-h a:hover{color:var(--ink)}
 .bar{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr) 70px;align-items:center;gap:0 14px;min-height:34px}
 .bar-top{display:contents}
 .bar-lab{font-size:13.5px;color:var(--ink-2);grid-column:1}
@@ -1331,11 +1336,19 @@ store:{
  d:['체대입시 학원에 운동 기구 · 훈련 용품 · 단체복을 공급하는 쇼핑몰입니다. 본사가 학원 원장에게 공급가로 파는 메인몰과, 원장이 상품을 올리거나 메인몰 상품을 가져와 학생에게 파는 학원별 쇼핑몰로 이루어져 있습니다.',
     'Claude Code(AI 코딩 에이전트)로 구현했고, 요구사항 · 화면 구성 · 역할과 권한 구조 · 주문 흐름 · 정산 방식은 직접 정했습니다. 2026년 10월 29일 첫 버전부터 3일 동안 커밋 39개로 기능을 넓혔습니다.',
     '카드결제 도입에 맞춰 정산 구조를 검토했습니다. 본사가 PG 1건으로 받아 지급대행으로 학원(하위 판매자)에 나눠 주는 방식과, 본사 단일 판매자 + 판매장려금 방식을 비교해 정리했습니다.',
+    '학생 · 학원 원장 · 본사 관리자가 바로 쓸 수 있게 역할별 이용 매뉴얼 3종(학생용 12쪽 · 화면 19개, 원장용 13쪽 · 화면 11개, 본사 관리자용 17쪽 · 화면 15개)을 정리했습니다.',
     '무통장입금 주문 저장과 회원 · 후기 · 쿠폰 · 적립금 · 관리자 기능은 동작하고, 카드 · 간편결제와 카카오 · 네이버 로그인은 사업자 등록과 앱 등록 뒤 연동할 예정입니다.'],
  panel:`<div class="panel"><div class="cap">본사 메인몰 첫 화면 · 상품 이미지는 three.js로 직접 렌더링</div>
   <div class="plate"><img src="${A}img/store-main.jpg" loading="lazy" decoding="async" alt="BATON 쇼핑몰 첫 화면: 빨간 배경에 TRAINING GEAR 문구와 덤벨 3D 이미지"></div></div>
   <div class="panel"><div class="cap">본사 관리자 · 주문 관리(예시 데이터 미리보기 모드)</div>
   <div class="plate"><img src="${A}img/store-admin.jpg" loading="lazy" decoding="async" alt="관리자 주문 관리 화면: 쇼핑몰별 · 상태별 주문 목록"></div></div>
+  <div class="panel"><div class="cap">역할별 이용 매뉴얼 3종 정리 · 화면마다 사용 순서와 주의할 점</div>
+  <div class="guide"><div class="guide-h"><b>학생용</b><span>12쪽 · 화면 19개</span><a href="${A}guides/baton-guide-student.pdf" target="_blank" rel="noopener">PDF 보기</a></div>
+  <div class="plate"><img src="${A}img/store-guide-student.jpg" loading="lazy" decoding="async" alt="BATON 학생용 이용 안내서 쪽 미리보기: 표지, 학원몰 첫 화면, 주문서, 마이페이지"></div></div>
+  <div class="guide"><div class="guide-h"><b>학원 원장용</b><span>13쪽 · 화면 11개</span><a href="${A}guides/baton-guide-academy.pdf" target="_blank" rel="noopener">PDF 보기</a></div>
+  <div class="plate"><img src="${A}img/store-guide-academy.jpg" loading="lazy" decoding="async" alt="BATON 학원 원장용 이용 안내서 쪽 미리보기: 표지, 메인몰 대량 구매 단가, 학원 관리 첫 화면, 메인몰 상품 가져오기"></div></div>
+  <div class="guide"><div class="guide-h"><b>본사 관리자용</b><span>17쪽 · 화면 15개</span><a href="${A}guides/baton-guide-admin.pdf" target="_blank" rel="noopener">PDF 보기</a></div>
+  <div class="plate"><img src="${A}img/store-guide-admin.jpg" loading="lazy" decoding="async" alt="BATON 본사 관리자용 이용 안내서 쪽 미리보기: 표지, 한눈에 보기, 주문 관리, 판매 분석"></div></div></div>
   <div class="panel"><div class="cap">구성</div>
   <div class="phases">
     <div><span class="yr">본사 메인몰</span><span>원장 대상 공급가 판매 · 원장만 접속</span></div>
