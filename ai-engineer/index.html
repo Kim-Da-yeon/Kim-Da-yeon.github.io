@@ -959,7 +959,7 @@ const P=[
  id:'sosang', cat:'nlp', lab:'팀 프로젝트 · 온톨로지 + 멀티에이전트', yr:'2026',
  title:'사장님 비서: 온톨로지 · 멀티에이전트 기반 소상공인 행정 AI 서비스',
  meta:'팀 3명 · 2026.10 – 11 · Vercel 배포 완료',
- sum:'LLM 에이전트 12개와 RDF 온톨로지, 규칙 판정기를 결합해 내 가게와 지원사업 공고 조건을 대조하고 근거 문구까지 보여 주는 서비스. 가상 사례 30건 정답 일치 29/30(최종 판단 추가 후 재측정, 틀린 1건은 공고가 시 · 군 협의로 남긴 조건), 근거 인용 오류 0건.',
+ sum:'LLM 에이전트 12개와 RDF 온톨로지, 규칙 판정기를 결합해 내 가게와 지원사업 공고 조건을 대조하고 근거 문구까지 보여 주는 서비스. 가상 사례 30건 정답 일치 29/30(틀린 1건은 공고가 시 · 군 협의로 남긴 조건), 근거 인용 오류 0건.',
  techs:['멀티에이전트','RDF 온톨로지','SHACL','Claude API','신경-기호 결합','FastAPI','PyMuPDF','Vercel','Claude Code','Codex CLI']
 }
 ];
@@ -1447,7 +1447,7 @@ const FEAT=[
  {id:'std', cat:'데이터 품질', title:'국제 메타데이터 표준 통합 LLM 기반 그래프 증강 추천시스템',
   problem:'LLM이 만든 메타데이터에서 같은 국가가 USA, United States 등으로 나뉘어 시스템 간 결합이 안 됨',
   role:'ISO 3166-1 및 BCP 47 기준의 정규화 레이어 설계, 적합률 지표 정의, 정규화 전후 LightGCN 추천 성능 비교',
-  result:'표준 적합률 0.484 → 0.914, column-shift 724건 자동 검출. 추천 성능은 6개 지표 모두 정규화 전후 유의한 차이 없음(p > 0.05)',
+  result:'표준 적합률 0.484 → 0.914, column-shift 724건 자동 검출. 정규화 후에도 추천 성능 6개 지표가 유의하게 떨어지지 않음(p > 0.05)',
   links:[['상세 보기','#/p/std'],['저장소','https://github.com/Kim-Da-yeon/llmrec-metadata-standard']]}
 ];
 
@@ -1479,7 +1479,7 @@ const AV_GROUPS=[['perc','Perception'],['sim','Simulation & Data'],['fm','E2E / 
 
 
 /* 프로젝트 목록에서 한눈에 보는 핵심 결과 — 상세 페이지 수치와 동일 */
-const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 판정기를 결합한 서비스를 팀 3명이 만들고 Vercel 배포를 맡음. 가상 사례 30건 정답 일치 29/30(최종 판단 추가 후 재측정), 근거 인용 오류 0건", "store": "본사몰 · 학원별 몰 · 원장 콘솔 · 관리자 페이지 55개를 3일 만에 구축해 Vercel에 배포(정식 도메인 연결 예정), Supabase 테이블 19개 · 접근 정책 49개로 역할별 권한을 DB에서 분리","bntm": "새 토픽 모델 BNTM을 직접 설계하고 정답을 아는 모의실험 데이터(환경 5종)를 생성해 검증 · 실데이터(FAERS) 문서 완성 perplexity를 HTMM 54.99 → BNTM 32.13(41.6%↓)으로 낮추고, 정답 20토픽 환경의 추정 토픽 수를 SGHMC 15.4개 → AWSGHMC 20.0개로 정확 복원 · 선행 AWSGLD 버전 포스터논문 장려상",
+const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 판정기를 결합한 서비스를 팀 3명이 만들고 Vercel 배포를 맡음. 가상 사례 30건 정답 일치 29/30, 근거 인용 오류 0건", "store": "본사몰 · 학원별 몰 · 원장 콘솔 · 관리자 페이지 55개를 3일 만에 구축해 Vercel에 배포(정식 도메인 연결 예정), Supabase 테이블 19개 · 접근 정책 49개로 역할별 권한을 DB에서 분리","bntm": "새 토픽 모델 BNTM을 직접 설계하고 정답을 아는 모의실험 데이터(환경 5종)를 생성해 검증 · 실데이터(FAERS) 문서 완성 perplexity를 HTMM 54.99 → BNTM 32.13(41.6%↓)으로 낮추고, 정답 20토픽 환경의 추정 토픽 수를 SGHMC 15.4개 → AWSGHMC 20.0개로 정확 복원 · 선행 AWSGLD 버전 포스터논문 장려상",
  "cag": "파인튜닝 모델에 문서를 KV 캐시로 미리 올리는 CAG를 붙여 BLEU-1 0.235 → 0.600(2.6배), TER 318.7 → 76.9(75.9%↓)",
  "crop": "농촌진흥청 공공 데이터(원본 827,080건, 학습 · 평가 90,000건)로 작물 5종과 랜덤 클래스 분류 모델 6개를 비교, Test F1 상위 앙상블 3개 중 격차가 가장 작은 LightGBM(Train 0.84 · Test 0.81, 작물 5종 평균 약 0.77)을 선정하고 작물별 온도 · CO₂ 임계 구간을 도출해 결과와 코드를 JERESFARM에 전달",
  "db": "요구사항 7개 항목을 4개 릴레이션으로 설계하고 삽입 · 갱신 · 삭제 연산으로 정규화 조건을 확인, PHP 웹 화면과 연동",
@@ -1494,10 +1494,10 @@ const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 �
  "samc": "SAMC 알고리즘을 순수 R · Rcpp · reticulate 세 백엔드로 구현해 devtools로 설치 · 호출되는 R 패키지 3종 제작",
  "sgmcmc": "KITTI 3D 객체 탐지에서 SGMCMC 3종을 직접 구현해 Adam · SGD와 같은 조건으로 비교, BEV AP Adam 65.15% > SGHMC 49.59% > SGD 49.07% > SGLD 25.67% > SGNHT 25.37% 확인 · 과목 A+",
  "sony": "제품 7종 설명서를 한 창구에서 검색하고 답변마다 파일명 · 페이지 번호를 반환하는 RAG 챗봇 구현, 반환 페이지를 원문과 대조해 출처 확인",
- "std": "LLM이 만든 메타데이터를 국제 표준으로 정규화해 표준 적합률 48.4% → 91.4%(43.0%p↑), 상호운용성 80.3%, 추천 성능 6개 지표는 정규화 전후 유의한 차이 없음(p > 0.05) · 과목 A+",
+ "std": "LLM이 만든 메타데이터를 국제 표준으로 정규화해 표준 적합률 48.4% → 91.4%(43.0%p↑), 상호운용성 80.3%, 정규화 후에도 추천 성능 6개 지표가 유의하게 떨어지지 않음(p > 0.05) · 과목 A+",
  "taxi": "공공 데이터 6종을 직접 구해 활용하고 서울 25개 자치구를 8개 유형 중 6개 유형에 배정한 뒤 공차율 웹을 만들어 택시 서비스 개선 방향을 정리, 통계학술제 최우수상",
  "tbt": "미국 Federal Register 규제 원문에 AWSGLD-TNTM을 적용해 LDA 대비 Topic Coherence 0.42 → 0.5743(약 37%↑), 규제 흐름을 3단계로 정리"};
-const KPI={sosang:'근거 인용 오류 0건 · 정답 일치 29/30',store:'Vercel 배포 · 페이지 55개 · RLS 정책 49개',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM Train → Test F1 0.84\u00a0→\u00a00.81',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
+const KPI={sosang:'근거 인용 오류 0건 · 정답 일치 29/30',store:'Vercel 배포 · 페이지 55개 · RLS 정책 49개',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM Train F1 0.84 · Test F1 0.81',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
  lora:'ROUGE-1 RAG\u00a00.0888\u00a0→\u00a0LoRA\u00a00.1495',sgmcmc:'BEV AP Adam\u00a065.15 · SGHMC\u00a049.59',taxi:'통계학술제 최우수상',
  dorm:'운영 유형 4분류 · 공모전 본선 진출',tbt:'Topic Coherence LDA\u00a00.42\u00a0→\u00a00.5743',sony:'답변마다 출처 페이지 반환',
  std:'표준 적합률 48.4%\u00a0→\u00a091.4%',cag:'BLEU-1\u00a00.235\u00a0→\u00a00.600 · TER\u00a0318.7\u00a0→\u00a076.9',gan:'한글 75,000장 사전학습',
@@ -1526,7 +1526,7 @@ const FIGS={
    n:'약 37% 향상, Topic Diversity 0.82.',go:'tbt'},
  std_fit:{p:'LLM 메타데이터 국제 표준 정규화 + 그래프 추천',t:'ISO 3166-1 · BCP 47 기준 정규화 전(빈 원) → 후(채운 원)',d:[0,1],ticks:[0,.5,1],fmt:v=>v.toFixed(3),tfmt:v=>v===0?'0':v===1?'1':v.toFixed(1),
    rows:[{l:'표준 적합률',s:'정규화 전 0.484',from:.484,v:.914,me:1,txt:'0.914'},{l:'상호운용성',s:'정규화 전 거의 없음',from:0,v:.803,me:1,txt:'80.3%'}],
-   n:'정규화 후 LightGCN 추천 성능 6개 지표 전부 p > 0.05(seed 10회) — 정규화 전후 유의한 차이 없음.',go:'std'},
+   n:'정규화 후 LightGCN 추천 성능 6개 지표 전부 p > 0.05(seed 10회) — 정규화 후에도 유의하게 떨어지지 않음.',go:'std'},
  agent_abl:{p:'사장님 비서 · 멀티에이전트 역할별 비교',t:'에이전트 역할을 하나씩 더했을 때 정답과 같은 사례 수 · 첫 측정 24사례',d:[0,24],ticks:[0,6,12,18,24],fmt:v=>v+'/24',tfmt:v=>String(v),
    rows:[{l:'멀티에이전트 전체',s:'+ 최종 판단 · 잘못된 일치 0건',v:18,me:1},{l:'+ 조건 판단',s:'잘못된 일치 5건',v:16},{l:'+ 진술 대조',s:'잘못된 일치 3건',v:14},{l:'+ 근거 검증',s:'잘못된 일치 0건',v:10},{l:'1차 추출 + 규칙',s:'잘못된 일치 2건',v:10}],
    n:'코드와 정답을 고정한 4차 새 공고 첫 측정입니다. 최종 판단을 넣은 구성으로 3차 30사례를 재측정하면 29/30입니다. 정답은 AI 작성으로 전문가 검증 전입니다.',go:'sosang'},
@@ -1540,7 +1540,7 @@ const FIGS={
 const ROLES={
  '':   {title:'Data Scientist · ML Researcher', card:'종합',
         claim:'Python, R, SQL을 기반으로 새 토픽 모델 · 샘플러를 설계하고 예측 · 통계 · 머신러닝 분석을 수행해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 임베디드 기술 성장 예측 | AUC 논문 0.876 · 특허 0.746','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 3. 3D 객체 탐지 SGMCMC 적용 | 최적화기 5종 비교 · BEV AP Adam 65.15% · SGHMC 49.59%','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음']],
+        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 임베디드 기술 성장 예측 | AUC 논문 0.876 · 특허 0.746','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 3. 3D 객체 탐지 SGMCMC 적용 | SGMCMC 3종 직접 구현 · SGNHT 기울기 폭발 진단','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음']],
         fig:['bntm_k','tntm_auc'], figt:'투고 예정 논문 2편의 결과',
         feat:['bntm','emerg','sgmcmc'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'ds': {title:'Data Scientist', card:'Data Scientist',
@@ -1550,22 +1550,22 @@ const ROLES={
         feat:['emerg','farm','taxi'], res:'resume-ds.pdf', car:'career-ds.pdf'},
  'ml': {title:'ML Researcher · Applied Scientist', card:'ML Researcher',
         claim:'Python · PyTorch를 기반으로 새 토픽 모델과 MCMC 샘플러를 설계 · 구현하고 3D 탐지 모델에 적용해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 3D 객체 탐지 SGMCMC 적용 | 최적화기 5종 비교 · BEV AP Adam 65.15% · SGHMC 49.59%','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음'],['경험 3. 스마트팜 인턴 연계 후속 ML 작물 예측 | LightGBM Train → Test F1 0.84 → 0.81','생육 데이터(개체 18개 · 20일)로는 영향요인을 규명할 수 없음을 검정으로 확인하고 후속 센서 · 카메라 배치를 제안, 이후 수업 PBL에서 공공 데이터로 작물 분류 모델(LightGBM Test F1 0.81)까지 확장해 농장에 전달']],
+        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 3D 객체 탐지 SGMCMC 적용 | SGMCMC 3종 직접 구현 · SGNHT 기울기 폭발 진단','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음'],['경험 3. 스마트팜 인턴 연계 후속 ML 작물 예측 | LightGBM Train F1 0.84 · Test F1 0.81','생육 데이터(개체 18개 · 20일)로는 영향요인을 규명할 수 없음을 검정으로 확인하고 후속 센서 · 카메라 배치를 제안, 이후 수업 PBL에서 공공 데이터로 작물 분류 모델(LightGBM Test F1 0.81)까지 확장해 농장에 전달']],
         fig:['bntm_k','tntm_coh'], figt:'투고 예정 논문 · 분석 프로젝트 결과',
         feat:['bntm','sgmcmc','farm'], res:'resume-ml.pdf', car:'career-ml.pdf'},
  'av': {title:'자율주행 Research Engineer', card:'자율주행 Research Engineer',
         claim:'Python · PyTorch를 기반으로 자율주행 데이터로 언어 모델과 3D 탐지 모델을 학습 · 비교해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 3D 객체 탐지 SGMCMC 적용 | 최적화기 5종 비교 · BEV AP Adam 65.15% · SGHMC 49.59%','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음'],['경험 3. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)']],
+        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 3D 객체 탐지 SGMCMC 적용 | SGMCMC 3종 직접 구현 · SGNHT 기울기 폭발 진단','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음'],['경험 3. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)']],
         fig:['lora_rouge','sg_bev'], figt:'자율주행 관련 연구 결과',
         feat:['lora','sgmcmc','bntm'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'nlp':{title:'NLP · LLM Engineer', card:'NLP · LLM Engineer',
         claim:'Python을 기반으로 LLM 파인튜닝 · 검색/캐시 증강을 구현하고 문장 단위 토픽 모델을 새로 설계해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 사장님 비서: 온톨로지 · 멀티에이전트 서비스 | 근거 인용 오류 0건 · 정답 일치 29/30','LLM 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합해 공고 조건과 근거 문구를 제시, 가상 사례 30건 정답 일치 29/30(최종 판단 추가 후 재측정), 3인 팀에서 온톨로지 기반 대조 개선과 Vercel 배포 담당'],['경험 3. SONY 제품 설명서 RAG 챗봇 | 답변마다 출처 페이지 반환','제품 7종 설명서를 bge-m3 · Chroma로 검색하고 답변마다 파일명 · 페이지 번호를 반환, 반환 페이지를 원문과 대조해 출처 확인']],
+        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 사장님 비서: 온톨로지 · 멀티에이전트 서비스 | 근거 인용 오류 0건 · 정답 일치 29/30','LLM 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합해 공고 조건과 근거 문구를 제시, 가상 사례 30건 정답 일치 29/30, 3인 팀에서 온톨로지 기반 대조 개선과 Vercel 배포 담당'],['경험 3. SONY 제품 설명서 RAG 챗봇 | 답변마다 출처 페이지 반환','제품 7종 설명서를 bge-m3 · Chroma로 검색하고 답변마다 파일명 · 페이지 번호를 반환, 반환 페이지를 원문과 대조해 출처 확인']],
         fig:['lora_rouge','agent_abl'], figt:'대표 프로젝트 결과',
         feat:['lora','sosang','sony'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'cj': {title:'AI Engineer', card:'AI Engineer · Language AI',
         claim:'Python 기반 LLM 에이전트 서비스 개발 · 배포와 RAG · LoRA 적용 경험을 갖춘 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 사장님 비서: 에이전트 서비스 개발 · 배포 | 정답 일치 29/30 · 잘못된 일치 0건',['Claude API 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합한 지원사업 공고 대조 서비스를 3인 팀으로 개발','온톨로지 기반 공고 대조 개선 담당, 오답 분석 후 최종 판단 단계 추가로 잘못된 일치 5건 → 0건','Vercel 배포 단독, AI 대조는 하루 호출 한도로 비용 관리']],
+        ev:[['경험 1. 사장님 비서: 에이전트 서비스 개발 · 배포 | 정답 일치 29/30 · 대상 아닌 공고 오안내 0건',['Claude API 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합한 지원사업 공고 대조 서비스를 3인 팀으로 개발','온톨로지 기반 공고 대조 개선 담당, 오답 분석 후 최종 판단 단계 추가로 잘못된 일치 5건 → 0건','Vercel 배포 단독, AI 대조는 하루 호출 한도로 비용 관리']],
             ['경험 2. SONY 제품 설명서 RAG 챗봇 | 검색·답변 생성 기능 구현',['SONY 7개 제품 설명서를 활용해 sLLM 기반 질의응답 시제품 개발','bge-m3 임베딩, Chroma 검색, Streamlit UI 연동','답변 근거인 설명서 파일명과 페이지 번호 표시']],
             ['경험 3. Phi-4-mini LoRA·RAG 비교 | ROUGE-1 0.1495 · KCI 게재',['Phi-4-mini(3.8B)에 LoRA를 적용하고 동일 조건에서 RAG와 성능 비교','주행 설명 생성 ROUGE-1: LoRA 0.1495, RAG 최고 0.0888']]],
         close:'에이전트 설계 · 배포부터 문서 검색 · 답변 생성, 모델 학습 · 비교 평가까지 수행했습니다.',
@@ -1780,12 +1780,12 @@ const SHORTEV=[
  ['자율주행 sLLM LoRA','Phi-4-mini 3.8B에 LoRA(파라미터 0.01%) 적용, RAG 대비 ROUGE-1 0.0888 → 0.1495'],
  ['택시 수요','공공 데이터 6종으로 25개 자치구를 8개 유형 중 6개 유형에 배정, 공차율 웹과 서비스 개선 방향 제시'],
  ['메타데이터 국제 표준','LLM 생성 Netflix 메타데이터 17,366건을 ISO · BCP 47로 정규화, 적합률 48.4% → 91.4%'],
- ['3D 객체 탐지','KITTI · PointPillars에서 SGMCMC 3종을 직접 구현해 Adam · SGD와 비교, Adam 65.15% · SGHMC 49.59%'],
+ ['3D 객체 탐지','KITTI · PointPillars에서 SGMCMC 3종을 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGNHT의 기울기 폭발과 소실을 온도 탐색으로 진단'],
  ['스마트팜','인턴 때 생육 데이터 한계를 검정으로 확인 → 후속 PBL에서 공공 데이터 90,000건으로 작물 분류 모델 6개 비교, LightGBM(Test F1 0.81) 결과와 코드를 농장에 전달'],
  ['캐시 증강','QLoRA 모델에 KV 캐시 증강(CAG)을 결합해 BLEU-1 0.235 → 0.600, TER 318.7 → 76.9로 개선'],
 ];
 /* 명함 한 줄 소개 — 첫 화면용 짧은 문장 (ROLES.claim 원문은 PPT 생성기가 읽으므로 유지) */
-const SHORTCLAIM={"": "에이전트 12개와 온톨로지로 공고 조건과 근거를 찾아 주는 서비스를 팀으로 만들고 직접 배포한 AI Engineer입니다.", "ds": "논문 초록 114,066건과 특허 21,028건을 직접 추출해 3년 뒤 성장 기술을 예측한(AUC 0.876 · 0.746) Data Scientist입니다.", "ml": "토픽 모델 BNTM과 샘플러를 직접 설계해 정답 토픽 수를 모의실험 환경 5종 모두 정확히 복원한 ML Researcher입니다.", "av": "BDD-X 주행 설명 데이터로 LoRA를 학습해 ROUGE-1을 RAG 대비 68.4% 높인 자율주행 Research Engineer입니다.", "nlp": "LoRA 파인튜닝으로 ROUGE-1을 RAG 대비 68.4% 높여 KCI 제1저자로 게재한 NLP · LLM Engineer입니다.", "cj": "에이전트 12개와 온톨로지로 공고 조건과 근거를 찾아 주는 서비스를 팀으로 만들고 직접 배포한 AI Engineer입니다."};
+const SHORTCLAIM={"": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 가상 사례 정답 일치 29/30을 확인하고 직접 배포한 AI Engineer입니다.", "ds": "논문 초록 114,066건과 특허 21,028건을 직접 추출해 3년 뒤 성장할 기술 토픽을 AUC 0.876으로 예측한 Data Scientist입니다.", "ml": "토픽 모델 BNTM과 샘플러를 직접 설계해 정답 토픽 수를 모의실험 환경 5종 모두 정확히 복원한 ML Researcher입니다.", "av": "BDD-X 주행 설명 데이터로 LoRA를 학습해 ROUGE-1을 RAG 대비 68.4% 높인 자율주행 Research Engineer입니다.", "nlp": "LoRA 파인튜닝으로 ROUGE-1을 RAG 대비 68.4% 높여 KCI 제1저자로 게재한 NLP · LLM Engineer입니다.", "cj": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 가상 사례 정답 일치 29/30을 확인하고 직접 배포한 AI Engineer입니다."};
 /* 첫 화면 키워드: 항목은 같고 순서만 직무에 맞게 */
 const KWORDER={'':['멀티에이전트','온톨로지','LLM 파인튜닝 (LoRA)','RAG · 검색','Transformers','PyTorch','토픽 모델링','베이지안 추론 · SGMCMC','예측 모형','시뮬레이션 설계','SQL','R · Rcpp','QGIS'],
  ds:['예측 모형','SQL','R · Rcpp','QGIS','토픽 모델링','베이지안 추론 · SGMCMC','시뮬레이션 설계','PyTorch','LLM 파인튜닝 (LoRA)','RAG · 검색','Transformers'],
