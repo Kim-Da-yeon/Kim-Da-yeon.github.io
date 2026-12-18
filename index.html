@@ -649,7 +649,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <tbody>
             <tr><td>한국자료분석학회 하계학술발표대회 · 포스터논문 부문</td><td class="pi">장려상</td><td>Fixed-K Shrinkage BNTM Inference with AWSGLD · 제1저자</td><td class="k">2026</td></tr>
             <tr><td>고려대학교 통계학술제</td><td class="pi">최우수상</td><td><a class="tl" href="#/p/taxi">택시 수요 분석을 통한 택시 서비스 개선 방안 마련</a> · 팀 2명</td><td class="k">2023</td></tr>
-            <tr><td>미래모빌리티 및 세종지역혁신 아이디어 공모전</td><td class="pi">장려상</td><td>Smart Green-STOP · 압전 하베스팅 · 태양광 자가발전 스마트 정류소 아이디어 · 팀 2명 · 3D 구현 담당</td><td class="k">2023</td></tr>
+            <tr><td>미래모빌리티 및 세종지역혁신 아이디어 공모전</td><td class="pi">장려상</td><td>Smart Green-STOP · 압전 하베스팅 · 태양광 자가발전 스마트 정류소 아이디어 · 팀 2명, 아이디어 공동 기획, 3D 구현</td><td class="k">2023</td></tr>
           </tbody>
         </table>
 
@@ -711,7 +711,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <div><dt>2026</dt><dd><b>한국자료분석학회 하계학술발표대회 포스터논문 장려상</b><span>Fixed-K Shrinkage BNTM Inference with AWSGLD · 김다연, 전수영 · KDAS 발표 26-30호</span></dd></div>
           <div><dt>2023.12 – 2024.04</dt><dd><b>JERESFARM 데이터 분석 인턴</b><span>스마트팜 도메인 · 팀 2명 · 센서 데이터 시계열 분석 및 공공 데이터 기반 작물 분류</span></dd></div>
           <div><dt>2023</dt><dd><b>고려대학교 통계학술제 최우수상</b><span>택시 수요 분석을 통한 택시 서비스 개선 방안 마련 · 빅데이터사이언스학부 2023학년도 2학기</span></dd></div>
-          <div><dt>2023</dt><dd><b>미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상</b><span>Smart Green-STOP · 친환경 스마트 정류소 · 팀 2명 · 세종특별자치시</span></dd></div>
+          <div><dt>2023</dt><dd><b>미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상</b><span>Smart Green-STOP · 친환경 스마트 정류소 · 팀 2명, 아이디어 공동 기획, 3D 구현 · 고려대학교 세종캠퍼스 RIS자율주행사업단</span></dd></div>
           <div><dt>2021.03 – 2025.02</dt><dd><b>고려대학교 세종캠퍼스 빅데이터사이언스학부 학사</b><span>자율주행시스템학과 융합전공</span></dd></div>
         </dl>
       </div>
@@ -955,15 +955,15 @@ const P=[
 },
 {
  id:'store', cat:'db', lab:'개인 프로젝트 · 웹 서비스', yr:'2026',
- title:'체대입시 용품 멀티 쇼핑몰 BATON 구축 · 배포',
- meta:'1인 · 2026.10 · Claude Code 활용 · Next.js 14 · Supabase · Vercel 배포 완료(정식 도메인 연결 예정)',
- sum:'본사몰 · 학원별 쇼핑몰 · 원장 콘솔 · 본사 관리자로 이루어진 멀티 쇼핑몰을 요구사항 정의부터 DB 설계, Vercel 배포까지 3일 만에 만든 프로젝트.',
+ title:'체대입시 용품 멀티 쇼핑몰 BATON 구축',
+ meta:'1인 · 2026.10 · Claude Code 활용 · Next.js 14 · Supabase · Vercel',
+ sum:'본사몰 · 학원별 쇼핑몰 · 원장 콘솔 · 본사 관리자로 이루어진 멀티 쇼핑몰을, 요구사항과 주문 흐름을 직접 정하고 Claude Code로 구현해 3일 만에 만든 프로젝트.',
  techs:['Next.js 14','TypeScript','Tailwind CSS','Supabase','PostgreSQL','Vercel','Claude Code']
 },
 {
  id:'sosang', cat:'nlp', lab:'팀 프로젝트 · 온톨로지 + 멀티에이전트', yr:'2026',
  title:'사장님 비서: 온톨로지 · 멀티에이전트 기반 소상공인 행정 AI 서비스',
- meta:'팀 3명 · 2026.10 – 11 · Vercel 배포 완료',
+ meta:'팀 3명 · 2026.10 – 11',
  sum:'LLM 에이전트 12개와 RDF 온톨로지, 규칙 판정기를 결합해 내 가게와 지원사업 공고 조건을 대조하고 근거 문구까지 보여 주는 서비스. 새 공고 측정에서 정답 일치율 42%에서 잘못된 일치 없이 75%, 제시한 근거 문구 중 공고 원문에 없는 인용 없음.',
  techs:['멀티에이전트','RDF 온톨로지','SHACL','Claude API','신경-기호 결합','FastAPI','PyMuPDF','Vercel','Claude Code','Codex CLI']
 }
@@ -1327,11 +1327,9 @@ pika:{
     '관측을 그대로 사용할 수 없어 상태 공간을 직접 정의했습니다.',
     '평균 보상은 8,000 에피소드 전까지 오르다 감소했습니다. 보상 편차가 크고, 같은 경로로 패배하는 패턴이 반복되며, 공이 네트에 걸릴 때 반발력이 정확히 작동하지 않는 점을 한계로 정리했습니다.']},
 store:{
- r:['Vercel에 배포했습니다. GitHub에 푸시하면 자동으로 빌드 · 배포되고, Supabase 접속 키는 Vercel 환경변수로만 관리합니다. 정식 도메인은 구매 후 연결할 예정입니다.',
-    'Supabase(PostgreSQL)에 테이블 19개, DB 함수 33개, 행 단위 접근 정책(RLS) 49개, 트리거 6개를 설계했습니다. 본사 · 원장 · 학생 역할에 따라 볼 수 있는 상품과 주문이 DB에서 갈립니다.',
-    '주문은 DB 함수가 가격 · 쿠폰 · 적립금 · 재고를 서버에서 다시 계산해 저장합니다. 화면에서 보낸 금액을 그대로 믿지 않아 가격 조작을 막습니다.',
-    '페이지 55개를 만들었습니다. 쇼핑(목록 · 상세 · 장바구니 · 주문서 · 비회원 주문조회), 회원(가입 · 마이페이지 · 후기 · 찜 · 적립금 · 쿠폰), 학원별 쇼핑몰, 원장 콘솔(상품 · 재고 · 주문 · 학생), 본사 관리자(주문 · 회원 · 판매 분석 · 리포트)입니다.',
-    '추가 라이브러리 없이 Next.js 기본 기능과 fetch만으로 Supabase REST API에 연결했고, DB가 연결되지 않아도 예시 데이터로 화면이 뜨도록 폴백을 두었습니다.'],
+ r:[    '페이지 55개를 만들었습니다. 쇼핑(목록 · 상세 · 장바구니 · 주문서 · 비회원 주문조회), 회원(가입 · 마이페이지 · 후기 · 찜 · 적립금 · 쿠폰), 학원별 쇼핑몰, 원장 콘솔(상품 · 재고 · 주문 · 학생), 본사 관리자(주문 · 회원 · 판매 분석 · 리포트)입니다.',
+    '본사 · 원장 · 학생 역할에 따라 볼 수 있는 상품과 주문이 달라지도록 권한 구조를 정했습니다.',
+    'Vercel에 배포했고, 정식 도메인은 구매 후 연결할 예정입니다.'],
  d:['체대입시 학원에 운동 기구 · 훈련 용품 · 단체복을 공급하는 쇼핑몰입니다. 본사가 학원 원장에게 공급가로 파는 메인몰과, 원장이 상품을 올리거나 메인몰 상품을 가져와 학생에게 파는 학원별 쇼핑몰로 이루어져 있습니다.',
     'Claude Code(AI 코딩 에이전트)로 구현했고, 요구사항 · 화면 구성 · 역할과 권한 구조 · 주문 흐름 · 정산 방식은 직접 정했습니다. 2026년 10월 29일 첫 버전부터 3일 동안 커밋 39개로 기능을 넓혔습니다.',
     '카드결제 도입에 맞춰 정산 구조를 검토했습니다. 본사가 PG 1건으로 받아 지급대행으로 학원(하위 판매자)에 나눠 주는 방식과, 본사 단일 판매자 + 판매장려금 방식을 비교해 정리했습니다.',
@@ -1354,7 +1352,7 @@ store:{
     <div><span class="yr">학원별 몰</span><span>/a/학원주소 · 학생 가입코드 · 본사 직배송과 학원 재고</span></div>
     <div><span class="yr">원장 콘솔</span><span>상품 등록 · 메인몰 상품 가져오기 · 재고 · 주문 · 학생</span></div>
     <div><span class="yr">본사 관리자</span><span>주문 · 학원 · 상품 · 회원 · 후기 · 쿠폰 · 판매 분석 · 리포트</span></div>
-    <div><span class="yr">배포 · DB</span><span>Vercel 자동 배포 · Supabase(PostgreSQL · Auth · RLS)</span></div>
+    <div><span class="yr">기술</span><span>Claude Code · Next.js · Supabase · Vercel</span></div>
   </div></div>`},
 sosang:{
  r:['새 공고 첫 측정에서 정답 일치율을 42%에서 잘못된 일치 없이 75%로 높였고, 근거 문구는 공고 원문에 있는지 코드로 대조했습니다. 최종 판단 추가 후 3차 공고 5건 · 가상 사례 30건 재측정에서는 정답 일치율 97%(29/30)지만, 오답을 본 뒤의 사후 수치입니다. 잘못된 일치는 신청 대상이 아닌 공고를 맞다고 안내하는 오류라 가장 위험한 지표로 따로 봤습니다.',
@@ -1403,7 +1401,7 @@ const USEDNOTE={sosang:'개인정보와 기업 내부 데이터는 쓰지 않았
 const FEAT=[
  {id:'sosang', cat:'팀 프로젝트 · 온톨로지 + 멀티에이전트', title:'사장님 비서: 온톨로지 · 멀티에이전트 기반 소상공인 행정 AI 서비스',
   problem:'지원사업 공고는 평균 약 1.4만 자이고 같은 소기업 기준도 공고마다 달라, 담당 직원이 없는 소상공인이 조건을 하나씩 대조하기 어려움',
-  role:'3인 팀에서 공고 대조용 RDF 온톨로지 · 규칙 판정 설계 및 오답 개선, Vercel 배포 담당. 에이전트 구조와 평가는 팀 3명이 공동 진행',
+  role:'3인 팀에서 공고 대조용 RDF 온톨로지 · 규칙 판정 설계 및 오답 개선 담당(배포 포함). 에이전트 구조와 평가는 팀 3명이 공동 진행',
   result:'근거 문구 원문 대조. 역할 추가 비교와 최종 판단 에이전트로 정답 일치율 42%(10/24)에서 잘못된 일치 없이 75%(18/24). 최종 판단을 넣은 구성으로 3차 30사례 재측정 시 97%(29/30, 사후 수치, 틀린 1건은 공고가 시 · 군 협의로 남긴 조건)',
   links:[['상세 보기','#/p/sosang'],['배포 사이트','https://sajangnim-biseo.vercel.app/'],['저장소','https://github.com/Kim-Da-yeon/sajangnim-biseo']]},
  {id:'farm', cat:'실무 · 인턴', title:'JERESFARM 데이터 분석 인턴',
@@ -1483,7 +1481,7 @@ const AV_ITEMS=[
  {g:'dom', id:'taxi', tag:'교통 데이터', title:'택시 수요 분석을 통한 택시 서비스 개선 방안 마련',
   line:'서울시 공공데이터 6종 활용 · 자치구 군집 분석 · QGIS 공간 시각화. 통계학술제 최우수상'},
  {g:'dom', id:null, href:'#research', tag:'미래 모빌리티', title:'Smart Green-STOP · 친환경 스마트 정류소',
-  line:'세종특별자치시 미래모빌리티 아이디어 공모전 장려상 · 3D 구현 담당'}
+  line:'미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상(고려대 세종 RIS자율주행사업단) · 팀 2명, 아이디어 공동 기획, 3D 구현'}
 ];
 const AV_GROUPS=[['perc','Perception'],['sim','Simulation & Data'],['fm','E2E / Foundation models'],['onv','On-vehicle System'],['plan','Prediction & Planning'],['dom','자율주행 도메인 데이터']];
 
@@ -1491,7 +1489,7 @@ const AV_GROUPS=[['perc','Perception'],['sim','Simulation & Data'],['fm','E2E / 
 
 
 /* 프로젝트 목록에서 한눈에 보는 핵심 결과 — 상세 페이지 수치와 동일 */
-const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 판정기를 결합한 서비스를 팀 3명이 만들고 Vercel 배포를 맡음. 정답 일치율 42%에서 잘못된 일치 없이 75%, 근거 문구 원문 대조", "store": "본사몰 · 학원별 몰 · 원장 콘솔 · 관리자 페이지 55개를 3일 만에 구축해 Vercel에 배포(정식 도메인 연결 예정), Supabase 테이블 19개 · 접근 정책 49개로 역할별 권한을 DB에서 분리","bntm": "새 토픽 모델 BNTM을 직접 설계하고 정답을 아는 모의실험 데이터(환경 5종)를 생성해 검증 · 실데이터(FAERS) 문서 완성 perplexity를 HTMM 54.99 → BNTM 32.13(41.6%↓)으로 낮추고, 정답 토픽 20개 모의실험에서 시드 10개 모두 토픽 수 20개를 정확히 맞춘 유일한 알고리즘 AWSGHMC 설계(SGHMC 평균 15.4개) · 선행 AWSGLD 버전 포스터논문 장려상",
+const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 판정기를 결합한 서비스를 팀 3명이 만들고 공고 대조 개선을 맡음. 정답 일치율 42%에서 잘못된 일치 없이 75%, 근거 문구 원문 대조", "store": "본사몰 · 학원별 몰 · 원장 콘솔 · 관리자 페이지 55개를 Claude Code로 3일 만에 구축, 요구사항 · 역할별 권한 · 주문 흐름은 직접 정의","bntm": "새 토픽 모델 BNTM을 직접 설계하고 정답을 아는 모의실험 데이터(환경 5종)를 생성해 검증 · 실데이터(FAERS) 문서 완성 perplexity를 HTMM 54.99 → BNTM 32.13(41.6%↓)으로 낮추고, 정답 토픽 20개 모의실험에서 시드 10개 모두 토픽 수 20개를 정확히 맞춘 유일한 알고리즘 AWSGHMC 설계(SGHMC 평균 15.4개) · 선행 AWSGLD 버전 포스터논문 장려상",
  "cag": "파인튜닝 모델에 문서를 KV 캐시로 미리 올리는 CAG를 붙여 BLEU-1 0.235 → 0.600(2.6배), TER 318.7 → 76.9(75.9%↓)",
  "crop": "농촌진흥청 공공 데이터(원본 827,080건, 학습 · 평가 90,000건)로 작물 5종과 랜덤 클래스 분류 모델 6개를 비교, Test F1 상위 앙상블 3개 중 격차가 가장 작은 LightGBM(Train 0.84 · Test 0.81, 작물 5종 평균 약 0.77)을 선정하고 작물별 온도 · CO₂ 임계 구간을 도출해 결과와 코드를 JERESFARM에 전달",
  "db": "요구사항 7개 항목을 4개 릴레이션으로 설계하고 삽입 · 갱신 · 삭제 연산으로 정규화 조건을 확인, PHP 웹 화면과 연동",
@@ -1509,7 +1507,7 @@ const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 �
  "std": "LLM이 만든 메타데이터를 국제 표준으로 정규화해 표준 적합률 48.4% → 91.4%(43.0%p↑), 상호운용성 80.3%, 정규화 후에도 추천 성능 6개 지표가 유의하게 떨어지지 않음(p > 0.05)",
  "taxi": "공공 데이터 6종을 직접 구해 활용하고 서울 25개 자치구를 8개 유형 중 6개 유형에 배정한 뒤 공차율 웹을 만들어 택시 서비스 개선 방향을 정리, 통계학술제 최우수상",
  "tbt": "미국 Federal Register 규제 원문에 AWSGLD-TNTM을 적용해 LDA 대비 Topic Coherence 0.42 → 0.5743(약 37%↑), 규제 흐름을 3단계로 정리"};
-const KPI={sosang:'정답 일치율 42% → 75% · 오판정 없음',store:'Vercel 배포 · 페이지 55개 · RLS 정책 49개',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM Train F1 0.84 · Test F1 0.81',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
+const KPI={sosang:'정답 일치율 42% → 75% · 오판정 없음',store:'페이지 55개 · 3일 만에 구축',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM Train F1 0.84 · Test F1 0.81',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
  lora:'ROUGE-1 RAG\u00a00.0888\u00a0→\u00a0LoRA\u00a00.1495',sgmcmc:'BEV AP Adam\u00a065.15 · SGHMC\u00a049.59',taxi:'통계학술제 최우수상',
  dorm:'운영 유형 4분류 · 공모전 본선 진출',tbt:'Topic Coherence LDA\u00a00.42\u00a0→\u00a00.5743',sony:'답변마다 출처 페이지 반환',
  std:'표준 적합률 48.4%\u00a0→\u00a091.4%',cag:'BLEU-1\u00a00.235\u00a0→\u00a00.600 · TER\u00a0318.7\u00a0→\u00a076.9',gan:'한글 75,000장 사전학습',
@@ -1572,15 +1570,15 @@ const ROLES={
         feat:['lora','sgmcmc','bntm'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'nlp':{title:'NLP · LLM Engineer', card:'NLP · LLM Engineer',
         claim:'Python을 기반으로 LLM 파인튜닝 · 검색/캐시 증강을 구현하고 문장 단위 토픽 모델을 새로 설계해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 사장님 비서: 온톨로지 · 멀티에이전트 서비스 | 정답 일치율 42% → 75% · 오판정 없음','LLM 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합해 공고 조건과 근거 문구를 제시, 정답 일치율 42%에서 오판정 없이 75%, 3인 팀에서 온톨로지 기반 대조 개선과 Vercel 배포 담당'],['경험 3. SONY 제품 설명서 RAG 챗봇 | 답변마다 출처 페이지 반환','제품 7종 설명서를 bge-m3 · Chroma로 검색하고 답변마다 파일명 · 페이지 번호를 반환, 반환 페이지를 원문과 대조해 출처 확인']],
+        ev:[['경험 1. 자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · 학술지 게재','자율주행 판단 설명의 정확 · 일관된 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안, RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 분류 Accuracy RAG 최고 0.540 → 0.745'],['경험 2. 사장님 비서: 온톨로지 · 멀티에이전트 서비스 | 정답 일치율 42% → 75% · 오판정 없음','LLM 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합해 공고 조건과 근거 문구를 제시, 정답 일치율 42%에서 오판정 없이 75%, 3인 팀에서 온톨로지 기반 대조 개선 담당(배포 포함)'],['경험 3. SONY 제품 설명서 RAG 챗봇 | 답변마다 출처 페이지 반환','제품 7종 설명서를 bge-m3 · Chroma로 검색하고 답변마다 파일명 · 페이지 번호를 반환, 반환 페이지를 원문과 대조해 출처 확인']],
         fig:['lora_rouge','agent_abl'], figt:'대표 프로젝트 결과',
         feat:['lora','sosang','sony'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'cj': {title:'AI Engineer', card:'AI Engineer · Language AI',
-        claim:'Python 기반 LLM 에이전트 서비스 개발 · 배포와 RAG · LoRA 적용 경험을 갖춘 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 사장님 비서: 에이전트 서비스 개발 · 배포 | 정답 일치율 42%에서 오안내 없이 75%',['Claude API 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합한 지원사업 공고 대조 서비스를 3인 팀으로 개발','온톨로지 기반 공고 대조 개선 담당, 오답 분석 후 최종 판단 단계 추가, 정답 일치율 42%에서 잘못된 일치 없이 75%로','Vercel 배포, AI 대조는 하루 호출 한도로 비용 관리']],
+        claim:'Python 기반 LLM 에이전트 서비스 개발과 RAG · LoRA 적용 경험을 갖춘 빅데이터사이언스 석사과정 지원자입니다.',
+        ev:[['경험 1. 사장님 비서: 에이전트 서비스 개발 | 정답 일치율 42%에서 오안내 없이 75%',['Claude API 에이전트 12개 · RDF 온톨로지 · 규칙 판정기를 결합한 지원사업 공고 대조 서비스를 3인 팀으로 개발','온톨로지 기반 공고 대조 개선 담당, 오답 분석 후 최종 판단 단계 추가, 정답 일치율 42%에서 잘못된 일치 없이 75%로','배포 후 AI 대조는 하루 호출 한도로 비용 관리']],
             ['경험 2. SONY 제품 설명서 RAG 챗봇 | 검색·답변 생성 기능 구현',['SONY 7개 제품 설명서를 활용해 sLLM 기반 질의응답 시제품 개발','bge-m3 임베딩, Chroma 검색, Streamlit UI 연동','답변 근거인 설명서 파일명과 페이지 번호 표시']],
             ['경험 3. Phi-4-mini LoRA·RAG 비교 | ROUGE-1 0.1495 · KCI 게재',['Phi-4-mini(3.8B)에 LoRA를 적용하고 동일 조건에서 RAG와 성능 비교','주행 설명 생성 ROUGE-1: LoRA 0.1495, RAG 최고 0.0888']]],
-        close:'에이전트 설계 · 배포부터 문서 검색 · 답변 생성, 모델 학습 · 비교 평가까지 수행했습니다.',
+        close:'에이전트 설계부터 문서 검색 · 답변 생성, 모델 학습 · 비교 평가까지 수행했습니다.',
         fig:['agent_abl','lora_rouge'], figt:'대표 프로젝트 결과',
         order:['sosang','sony','lora','store','std','cag','bntm','emerg','pika','taxi'],
         feat:['sosang','sony','lora'], res:'resume-ai.pdf', car:'career-ai.pdf'}
@@ -1593,7 +1591,7 @@ const EV_LORA=['자율주행 sLLM LoRA 파인튜닝 | ROUGE-1 68.4% 향상 · �
 /* 2026-11-24 직무 적합도 점검: AI Engineer = 사장님 비서 · SONY · LoRA (경력기술서 v46과 같음) */
 Object.assign(ROLES.cj,{ev:[['경험 1. '+EV_SOSANG,EV_SOSANG_D],['경험 2. '+EV_SONY[0],EV_SONY[1]],['경험 3. '+EV_LORA[0],EV_LORA[1]]],
   feat:['sosang','sony','lora'],order:['sosang','sony','lora','store','std','cag','bntm','emerg','pika','taxi'],
-  close:'에이전트 설계 · 배포부터 문서 검색 · 답변 생성, 모델 학습 · 비교 평가까지 수행했습니다.'});
+  close:'에이전트 설계부터 문서 검색 · 답변 생성, 모델 학습 · 비교 평가까지 수행했습니다.'});
 Object.assign(ROLES.nlp,{ev:[['경험 1. '+EV_LORA[0],EV_LORA[1]],['경험 2. '+EV_SOSANG,EV_SOSANG_D],['경험 3. '+EV_SONY[0],EV_SONY[1]]],
   feat:['lora','sosang','sony']});
 /* 2026-12-07 직무 3개로 축소: AI Engineer(기본 · NLP · 자율주행 통합) · Data Scientist(데이터 엔지니어 통합) · ML Researcher */
@@ -1797,7 +1795,7 @@ const SHORTEV=[
  ['캐시 증강','QLoRA 모델에 KV 캐시 증강(CAG)을 결합해 BLEU-1 0.235 → 0.600, TER 318.7 → 76.9로 개선'],
 ];
 /* 명함 한 줄 소개 — 첫 화면용 짧은 문장 (ROLES.claim 원문은 PPT 생성기가 읽으므로 유지) */
-const SHORTCLAIM={"": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 정답 일치율을 42%에서 오판정 없이 75%로 높이고 직접 배포한 AI Engineer입니다.", "ds": "토픽 모델 Y-TNTM과 샘플러를 원리부터 직접 설계해, 3년 뒤 성장할 기술 토픽을 AUC 논문 87.6%, 특허 74.6%로 예측한 Data Scientist입니다.", "ml": "토픽 모델 BNTM과 샘플러를 원리부터 직접 설계해, 시드 10개 모두 토픽 수 20개를 맞춘 유일한 알고리즘을 만들고 문서 완성 perplexity를 HTMM 대비 41.6% 낮춘 ML Researcher입니다.", "av": "BDD-X 주행 설명 데이터로 LoRA를 학습해 ROUGE-1을 RAG 대비 68.4% 높인 자율주행 Research Engineer입니다.", "nlp": "LoRA 파인튜닝으로 ROUGE-1을 RAG 대비 68.4% 높여 KCI 제1저자로 게재한 NLP · LLM Engineer입니다.", "cj": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 정답 일치율을 42%에서 오판정 없이 75%로 높이고 직접 배포한 AI Engineer입니다."};
+const SHORTCLAIM={"": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 정답 일치율을 42%에서 오판정 없이 75%로 높인 AI Engineer입니다.", "ds": "토픽 모델 Y-TNTM과 샘플러를 원리부터 직접 설계해, 3년 뒤 성장할 기술 토픽을 AUC 논문 87.6%, 특허 74.6%로 예측한 Data Scientist입니다.", "ml": "토픽 모델 BNTM과 샘플러를 원리부터 직접 설계해, 시드 10개 모두 토픽 수 20개를 맞춘 유일한 알고리즘을 만들고 문서 완성 perplexity를 HTMM 대비 41.6% 낮춘 ML Researcher입니다.", "av": "BDD-X 주행 설명 데이터로 LoRA를 학습해 ROUGE-1을 RAG 대비 68.4% 높인 자율주행 Research Engineer입니다.", "nlp": "LoRA 파인튜닝으로 ROUGE-1을 RAG 대비 68.4% 높여 KCI 제1저자로 게재한 NLP · LLM Engineer입니다.", "cj": "RDF 온톨로지와 규칙 판정기로 공고 대조 서비스를 설계해 정답 일치율을 42%에서 오판정 없이 75%로 높인 AI Engineer입니다."};
 /* 첫 화면 키워드: 항목은 같고 순서만 직무에 맞게 */
 const KWORDER={'':['멀티에이전트','온톨로지','LLM 파인튜닝 (LoRA)','RAG · 검색','Transformers','PyTorch','토픽 모델링','베이지안 추론 · SGMCMC','예측 모형','시뮬레이션 설계','SQL','R · Rcpp','QGIS'],
  ds:['예측 모형','SQL','R · Rcpp','QGIS','토픽 모델링','베이지안 추론 · SGMCMC','시뮬레이션 설계','PyTorch','LLM 파인튜닝 (LoRA)','RAG · 검색','Transformers'],
