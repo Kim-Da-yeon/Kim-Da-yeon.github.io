@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""index.html 하나로 직무별 폴더(ml/ ds/ ai-engineer/)의 index.html을 재생성합니다.
+"""index.html 하나로 직무별 폴더(ml/ ds/ ai/)의 index.html을 재생성합니다.
 사용: 저장소 루트에서  python build_roles.py
 2026-12-07 직무 3개로 축소: 루트 = AI Engineer(기본), ds/ = Data Scientist, ml/ = ML Researcher.
-예전 주소 nlp/ · av/ 는 이미 보낸 링크가 깨지지 않도록 ai-engineer/ 로 넘기는 안내 페이지로 만듭니다."""
+예전 주소 nlp/ · av/ 는 이미 보낸 링크가 깨지지 않도록 ai/ 로 넘기는(2027-01-01 ai-engineer/ → ai/ 로 주소 변경, 옛 주소도 넘김) 안내 페이지로 만듭니다."""
 import os, re, io
 
 ROLES = {
     'ml':  {'name': 'ML Researcher',              'card': 'ML Researcher'},
     'ds':  {'name': 'Data Scientist',             'card': 'Data Scientist · 데이터 분석'},
-    'cj':  {'name': 'AI Engineer', 'card': 'AI Engineer · Language AI', 'dir': 'ai-engineer'},
+    'cj':  {'name': 'AI Engineer', 'card': 'AI Engineer · Language AI', 'dir': 'ai'},
 }
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -39,12 +39,12 @@ for key, r in ROLES.items():
 REDIRECT = """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>김다연 · AI Engineer</title>
-<link rel="canonical" href="https://kim-da-yeon.github.io/ai-engineer/">
-<meta http-equiv="refresh" content="0; url=../ai-engineer/">
-<script>location.replace('../ai-engineer/'+location.hash)</script>
-</head><body><a href="../ai-engineer/">AI Engineer 페이지로 이동</a></body></html>
+<link rel="canonical" href="https://kim-da-yeon.github.io/ai/">
+<meta http-equiv="refresh" content="0; url=../ai/">
+<script>location.replace('../ai/'+location.hash)</script>
+</head><body><a href="../ai/">AI Engineer 페이지로 이동</a></body></html>
 """
-for d in ('nlp', 'av'):
+for d in ('nlp', 'av', 'ai-engineer'):
     os.makedirs(os.path.join(here, d), exist_ok=True)
     io.open(os.path.join(here, d, 'index.html'), 'w', encoding='utf-8').write(REDIRECT)
     print('wrote %s/index.html (redirect)' % d)
