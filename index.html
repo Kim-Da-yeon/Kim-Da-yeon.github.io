@@ -647,7 +647,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         <table class="tbl">
           <thead><tr><th>대회</th><th>수상</th><th>프로젝트</th><th>연도</th></tr></thead>
           <tbody>
-            <tr><td>한국자료분석학회 하계학술발표대회 · 포스터논문 부문</td><td class="pi">장려상</td><td>Fixed-K Shrinkage BNTM Inference with AWSGLD · 제1저자</td><td class="k">2026</td></tr>
+            <tr><td>한국자료분석학회 하계학술발표대회 · 포스터논문 부문</td><td class="pi">장려상</td><td><a class="tl" href="#/p/bntm">Fixed-K Shrinkage BNTM Inference with AWSGLD</a> · 제1저자</td><td class="k">2026</td></tr>
             <tr><td>고려대학교 통계학술제</td><td class="pi">최우수상</td><td><a class="tl" href="#/p/taxi">택시 수요 분석을 통한 택시 서비스 개선 방안 마련</a> · 팀 2명</td><td class="k">2023</td></tr>
             <tr><td>미래모빌리티 및 세종지역혁신 아이디어 공모전</td><td class="pi">장려상</td><td>Smart Green-STOP · 압전 하베스팅 · 태양광 자가발전 스마트 정류소 아이디어 · 팀 2명, 아이디어 공동 기획, 3D 구현</td><td class="k">2023</td></tr>
           </tbody>
@@ -1612,8 +1612,9 @@ Object.assign(ROLES.nlp,{ev:[['경험 1. '+EV_LORA[0],EV_LORA[1]],['경험 2. '+
 const reEv=(ev,ix)=>ix.map((k,n)=>[ev[k][0].replace(/^경험 \d+\./,'경험 '+(n+1)+'.'),ev[k][1]]);
 ROLES.cj.ev=reEv(ROLES.cj.ev,[0,2,1]);
 Object.assign(ROLES.cj,{feat:['sosang','lora','sony','bntm'],order:['sosang','lora','store','sony','bntm','cag','std','pika','sgmcmc','emerg','tbt']});
-ROLES.ds.ev=reEv(ROLES.ds.ev,[1,2,0]);
-Object.assign(ROLES.ds,{feat:['farm','taxi','bntm'],order:['farm','taxi','bntm','crop','emerg','std','rain','dorm','store']});
+ROLES.ds.ev=reEv(ROLES.ds.ev,[0,2,1]);
+/* 2027-01-01 PDF 포트폴리오와 같은 대표 5건: 기술 성장 예측 · 택시 · LoRA · 사장님 비서 · 인턴 */
+Object.assign(ROLES.ds,{feat:['emerg','taxi','lora','sosang','farm'],order:['emerg','taxi','lora','sosang','farm','bntm','crop','std','rain','dorm','store']});
 Object.assign(ROLES.ml,{feat:['bntm','sgmcmc','lora'],order:['bntm','sgmcmc','lora','crop','gan','emerg','tbt']});
 ROLES['']=Object.assign({},ROLES.cj,{card:'종합'});
 const RC=ROLES[{nlp:'cj',av:'cj'}[ROLE]||ROLE]||ROLES[''];
