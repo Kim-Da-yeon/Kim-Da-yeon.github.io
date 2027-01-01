@@ -1662,7 +1662,7 @@ Object.assign(ROLES.nlp,{ev:[['경험 1. '+EV_LORA[0],EV_LORA[1]],['경험 2. '+
 /* 2026-12-07 직무 3개로 축소: AI Engineer(기본 · NLP · 자율주행 통합) · Data Scientist(데이터 엔지니어 통합) · ML Researcher */
 const reEv=(ev,ix)=>ix.map((k,n)=>[ev[k][0].replace(/^경험 \d+\./,'경험 '+(n+1)+'.'),ev[k][1]]);
 ROLES.cj.ev=reEv(ROLES.cj.ev,[0,2,1]);
-Object.assign(ROLES.cj,{feat:['sosang','lora','sony','bntm'],order:['sosang','lora','store','sony','bntm','cag','std','pika','sgmcmc','emerg','tbt']});
+Object.assign(ROLES.cj,{feat:['sosang','lora','sony','bntm'],order:['sosang','lora','sony','std','bntm','cag','pika','sgmcmc','emerg','tbt','store']});
 ROLES.ds.ev=reEv(ROLES.ds.ev,[0,2,1]);
 /* 2027-01-01 PDF 포트폴리오와 같은 대표 5건: 기술 성장 예측 · 택시 · LoRA · 사장님 비서 · 인턴 */
 Object.assign(ROLES.ds,{feat:['emerg','taxi','lora','sosang','farm'],order:['emerg','taxi','lora','sosang','farm','bntm','crop','std','rain','dorm','store']});
