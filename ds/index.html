@@ -650,7 +650,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <tbody>
             <tr><td>한국자료분석학회 하계학술발표대회 · 포스터논문 부문</td><td class="pi">장려상</td><td><a class="tl" href="#/p/bntm">Fixed-K Shrinkage BNTM Inference with AWSGLD</a> · 제1저자</td><td class="k">2026</td></tr>
             <tr><td>고려대학교 통계학술제</td><td class="pi">최우수상</td><td><a class="tl" href="#/p/taxi">택시 수요 분석을 통한 택시 서비스 개선 방안 마련</a> · 팀 2명</td><td class="k">2023</td></tr>
-            <tr><td>미래모빌리티 및 세종지역혁신 아이디어 공모전</td><td class="pi">장려상</td><td>Smart Green-STOP · 압전 하베스팅 · 태양광 자가발전 스마트 정류소 아이디어 · 팀 2명, 아이디어 공동 기획, 3D 구현</td><td class="k">2023</td></tr>
+            <tr><td>미래모빌리티 및 세종지역혁신 아이디어 공모전</td><td class="pi">장려상</td><td><a class="tl" href="#/p/gstop">Smart Green-STOP</a> · 압전 하베스팅 · 태양광 자가발전 스마트 정류소 아이디어 · 팀 2명, 아이디어 공동 기획, 3D 구현</td><td class="k">2023</td></tr>
           </tbody>
         </table>
 
@@ -976,6 +976,13 @@ const P=[
  meta:'팀 3명 · 2026.10 – 11',
  sum:'LLM 에이전트 12개와 RDF 온톨로지, 규칙 판정기를 결합해 내 가게와 지원사업 공고 조건을 대조하고 근거 문구까지 보여 주는 서비스. 새 공고 측정에서 정답 일치율 42%에서 잘못된 일치 없이 75%, 제시한 근거 문구 중 공고 원문에 없는 인용 없음.',
  techs:['멀티에이전트','RDF 온톨로지','SHACL','Claude API','신경-기호 결합','FastAPI','PyMuPDF','Vercel','Claude Code','Codex CLI']
+},
+{
+ id:'gstop', cat:'field', lab:'아이디어 공모전 · 수상', yr:'2023',
+ title:'Smart Green-STOP: 친환경 스마트 정류소',
+ meta:'팀 2명 · 미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상 · 아이디어 공동 기획, 정류장 3D 구현 담당',
+ sum:'버스가 주요 교통수단인 세종시에서 정류장 개선이 미비하다는 점에 착안해, 상주 인력 없이 운영되고 전력을 스스로 만드는 친환경 스마트 정류소를 제안한 아이디어.',
+ techs:['아이디어 기획','3D 시각화','사례 조사']
 }
 ];
 
@@ -987,6 +994,7 @@ const EV={
  emerg:[['논문 투고 예정','']],
  cag:[['2025 에코업 진학박람회 포스터 발표','']],
  taxi:[['발표 포스터 PDF','assets/taxi-demand-2023.pdf']],
+ gstop:[['공모전 발표 자료 16쪽','']],
  dorm:[['공모전 제출 카드뉴스 11장','']],
  sony:[['저장소','https://github.com/Kim-Da-yeon/SONY_Chatbot']],
  std:[['저장소','https://github.com/Kim-Da-yeon/llmrec-metadata-standard']],
@@ -1160,6 +1168,21 @@ sgmcmc:{
   <div class="bar hi"><div class="bar-top"><span class="bar-lab">SGLD <em>· 직접 구현</em></span><span class="bar-val">25.67</span></div><div class="track"><div class="fill" data-w="39"></div></div></div>
   <div class="bar hi"><div class="bar-top"><span class="bar-lab">SGNHT <em>· 직접 구현</em></span><span class="bar-val">25.37</span></div><div class="track"><div class="fill" data-w="39"></div></div></div>
   <div class="panel-foot">SGNHT는 온도 1e-3 이상에서 기울기 폭발(gradient norm NaN), 1e-4에서 업데이트 소실.</div></div>`},
+
+gstop:{
+ r:['정류장 기능 4개를 제안했습니다. 버스 혼잡도와 도착 예정시간을 알려 주는 교통정보시스템, 헬스케어 · 버스 노선과 위치 · 날씨를 보여 주는 키오스크, IoT 센서로 인체 온도를 감지하는 온도 조절과 공기정화, 위급 상황을 감지해 가까운 기관에 연락하는 지능형 CCTV입니다.',
+    '에너지는 입지에 따라 두 가지로 나눴습니다. 차량 이동량이 많은 정거장 앞에는 도로용 압전 하베스팅 장치를, 차량이 적은 정거장에는 외부 태양광 패널을 두는 구성입니다.',
+    '대기 시간을 활용할 부가서비스 3개(와이파이, 무선충전, 음악서비스)를 더했습니다.',
+    '기대효과를 6개로 정리했습니다. 위험 상황 방지, 계절적 질환 대비, 무인 관리로 스마트 도시 실현, 에너지 자립과 친환경 도시, 혼잡도 데이터를 활용한 정류장 증설과 노선 수정, 잉여 에너지의 다른 분야 공급입니다.',
+    '2023 미래모빌리티 및 세종지역혁신 아이디어 공모전(고려대학교 세종캠퍼스 RIS자율주행사업단)에서 장려상을 받았습니다.'],
+ d:['세종시의 주요 교통수단은 버스입니다. 광역버스와 BRT로 버스 자체의 편의성은 높아졌지만 정류장 개선은 미비했고, 배차간격 때문에 정류장에서 기다리는 시간이 길었습니다. 정류장은 잠시 머물다 가는 장소라 직접 관리하거나 상주하는 사람이 없다는 점을 문제로 잡고, 센서와 CCTV가 스스로 감지하고 대응하는 무인 관리 방식으로 설계했습니다.',
+    '실제 사례를 정류장 기능으로 옮겨 적용했습니다. 대전 유성구 스마트 경로당의 헬스케어 키오스크, 성동구 소형 스마트쉼터, 차량 하중으로 발전하는 도로용 압전 하베스팅 실증 자료를 참고했습니다.',
+    '팀 2명이 아이디어를 함께 기획했고, 저는 기능 배치를 보여 주는 정류장 3D 이미지 구현을 맡았습니다.',
+    '아이디어 제안 단계의 결과물입니다. 실제 구현이나 수치 검증은 하지 않았습니다.'],
+ panel:`<div class="plate"><img src="${A}img/gstop-overview.jpg" loading="lazy" decoding="async" alt="정류장 3D 이미지 위에 에너지, 정류장 기능, 부가서비스 구성을 표시한 개요"></div>
+  <div class="plate"><img src="${A}img/gstop-station.jpg" loading="lazy" decoding="async" alt="지능형 CCTV와 온도 및 공기 정화 시스템 설명"></div>
+  <div class="plate"><img src="${A}img/gstop-kiosk.jpg" loading="lazy" decoding="async" alt="키오스크와 교통정보시스템 설명"></div>
+  <div class="plate"><img src="${A}img/gstop-energy.jpg" loading="lazy" decoding="async" alt="압전 하베스팅 에너지와 태양광 에너지 설명"></div>`},
 
 taxi:{
  r:['서울시 공공 데이터 6종을 직접 확보했습니다. 빅데이터캠퍼스를 방문해 받은 주요도로 택시운행분석과 표준노드아이디DB, 국가공간정보포털의 행정구역, 서울 열린데이터광장의 유동인구 기본정보, 버스정류소 위치, 도시철도역사 정보입니다. 택시운행분석 데이터와 노드링크 좌표 데이터는 노드링크 ID로 병합했습니다.',
@@ -1494,7 +1517,7 @@ const AV_ITEMS=[
   line:'AWSGLD-TNTM K=8 · Coherence 0.5743 — LDA 0.42 대비 37% 향상, 2020–25 규제 흐름 3단계'},
  {g:'dom', id:'taxi', tag:'교통 데이터', title:'택시 수요 분석을 통한 택시 서비스 개선 방안 마련',
   line:'서울시 공공데이터 6종 활용 · 자치구 군집 분석 · QGIS 공간 시각화. 통계학술제 최우수상'},
- {g:'dom', id:null, href:'#research', tag:'미래 모빌리티', title:'Smart Green-STOP · 친환경 스마트 정류소',
+ {g:'dom', id:'gstop', tag:'미래 모빌리티', title:'Smart Green-STOP · 친환경 스마트 정류소',
   line:'미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상(고려대 세종 RIS자율주행사업단) · 팀 2명, 아이디어 공동 기획, 3D 구현'}
 ];
 const AV_GROUPS=[['perc','Perception'],['sim','Simulation & Data'],['fm','E2E / Foundation models'],['onv','On-vehicle System'],['plan','Prediction & Planning'],['dom','자율주행 도메인 데이터']];
@@ -1522,7 +1545,7 @@ const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 �
  "taxi": "공공 데이터 6종을 직접 구해 활용하고 서울 25개 자치구를 8개 유형 중 6개 유형에 배정한 뒤 공차율 웹을 만들어 택시 서비스 개선 방향을 정리, 통계학술제 최우수상",
  "tbt": "미국 Federal Register 규제 원문에 AWSGLD-TNTM을 적용해 LDA 대비 Topic Coherence 0.42 → 0.5743(약 37%↑), 규제 흐름을 3단계로 정리"};
 const KPI={sosang:'정답 일치율 42% → 75% · 오판정 없음',store:'페이지 55개 · 3일 만에 구축',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM 예측 정확도(F1) 학습 84% · 테스트 81%',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
- lora:'ROUGE-1 RAG\u00a00.0888\u00a0→\u00a0LoRA\u00a00.1495',sgmcmc:'BEV AP Adam\u00a065.15 · SGHMC\u00a049.59',taxi:'통계학술제 최우수상',
+ lora:'ROUGE-1 RAG\u00a00.0888\u00a0→\u00a0LoRA\u00a00.1495',sgmcmc:'BEV AP Adam\u00a065.15 · SGHMC\u00a049.59',taxi:'통계학술제 최우수상',gstop:'아이디어 공모전 장려상',
  dorm:'운영 유형 4분류 · 공모전 본선 진출',tbt:'Topic Coherence LDA\u00a00.42\u00a0→\u00a00.5743',sony:'답변마다 출처 페이지 반환',
  std:'표준 적합률 48.4%\u00a0→\u00a091.4%',cag:'BLEU-1\u00a00.235\u00a0→\u00a00.600 · TER\u00a0318.7\u00a0→\u00a076.9',gan:'한글 75,000장 사전학습',
  db:'4개 릴레이션 설계 · PHP 웹 연동',deliv:'오즈비 단체급식 1.25 · 배달 0.80',samc:'R 패키지 3종 구현',pika:'평균 보상 −2.27 → 5.68(10,000회)'};
