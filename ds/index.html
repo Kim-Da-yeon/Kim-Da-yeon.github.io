@@ -257,6 +257,9 @@ html{scrollbar-color:var(--base-2) var(--bg)}
 .route dt{font-size:13px;color:var(--ink-3);padding-top:2px}
 .route dd{margin:0;font-size:15px;color:var(--ink-2);line-height:1.8}
 .route dd strong{color:var(--ink);font-weight:650}
+.route dl div.res{background:var(--acc-soft);border-radius:8px;padding:12px 14px;margin:0 -14px}
+.route .res dt{color:var(--acc-ink);font-weight:700}
+.route .res b.n{color:var(--acc-ink);font-weight:750}
 .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14.5px}
 .links a{font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .links a .ic{width:14px;height:14px;transition:transform .2s var(--ease)}
@@ -1674,7 +1677,7 @@ const FEATALT={bntm:{th:['환경','정답 K','AWSGHMC','SGHMC','MH'],tbl:[['기�
  sgmcmc:{th:['최적화기','BEV AP Moderate (%)','학습 손실'],tbl:[['Adam','65.15','1.149'],['SGHMC','49.59','0.813'],['SGD','49.07','0.983'],['SGLD','25.67','1.135'],['SGNHT','25.37','1.326']],cap:'KITTI 3D 객체 탐지 · 최적화기만 바꾼 비교'}};
 const FEATFIG={sosang:'agent_abl',emerg:'tntm_auc',bntm:'bntm_k',lora:'lora_rouge',sgmcmc:'sg_bev',tbt:'tntm_coh',std:'std_fit',
  taxi:{img:'img/taxi-map-arrivals.jpg',w:828,h:581,alt:'서울 자치구별 택시 도착 건수를 색 농도로 표현한 QGIS 지도',cap:'자치구별 택시 도착 건수 분포 · QGIS'},
- sony:{img:'img/sony-answer-left.jpg',w:740,h:682,alt:'챗봇 답변 화면: 질문, 답변, 출처 정보(파일명 · 페이지 번호)',cap:'챗봇 답변 화면 · 질문 · 답변 · 출처(파일명 · 페이지 번호)'},
+ sony:{tbl:[['질문','글래스 사운드 스피커 블루투스 연결 해제 어떻게 해?'],['답변에 쓰인 설명서 내용','BLUETOOTH 연결 종료하기(사용 후): 장치의 BLUETOOTH 기능 끄기, 장치 끄기, 스피커 끄기'],['함께 표시한 출처','글래스 사운드 스피커 LSPX-S3.pdf · 35쪽']],cap:'챗봇 답변 예시 · 질문 · 답변 · 출처(파일명 · 페이지 번호)'},
  farm:{tbl:[['환경 변수 영향력','온도 > 일사량 > CO₂'],['PDP 임계 구간','온도 25°C · CO₂ 400ppm'],['모델 선정 기준','Train–Test 격차 최소 (과적합 위험 최소)'],['후속 조치','다음 작물(딸기) 측정용 카메라 센서 구성 협의']],cap:'공공데이터 재접근 후 해석 결과 · P02 연계'}};
 
 /* ══ 렌더링 도우미 ══ */
@@ -1732,7 +1735,7 @@ function routeHTML(f,i){
   }else if(ff&&ff.tbl){
     fig=`<figure class="figp" style="margin:0"><div class="figp-h"><span class="no">Table ${++TABN}</span><h2>${esc(ff.cap)}</h2></div><table class="tbl mini${ff.th?' sim':''}">${ff.th?`<thead><tr>${ff.th.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${ff.tbl.map(r=>`<tr>${r.map((c,j)=>`<td${ff.th&&j===2?' class="pi"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
   }
-  const rows=[['문제',f.problem],['역할',f.role],['결과',f.result]].map(([k,v])=>`<div><dt>${k}</dt><dd>${k==='결과'?'<strong>'+esc(v)+'</strong>':esc(v)}</dd></div>`).join('');
+  const rows=[['문제',f.problem],['역할',f.role],['결과',f.result]].map(([k,v])=>`<div${k==='결과'?' class="res"':''}><dt>${k}</dt><dd>${k==='결과'?'<strong>'+nb(esc(v))+'</strong>':esc(v)}</dd></div>`).join('');
   const links=f.links.map(([t,h])=>h?`<a class="tl" href="${h.startsWith('assets/')?ROOT+h:h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(t)}${ic('i-arrow')}</a>`:`<span>${esc(t)}</span>`).join('');
   return `<article class="route">
     <div class="r-head"><h3><span class="pa-x">${pa(f.id)}</span><a href="#/p/${f.id}">${esc(f.title)}</a></h3>
