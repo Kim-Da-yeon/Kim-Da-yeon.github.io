@@ -720,6 +720,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         <dl class="dl">
           <div><dt>2025.03 – 현재</dt><dd><b>고려대학교 일반대학원 빅데이터사이언스학과 석사과정</b><span>2027.02 졸업예정 · 학위논문 「AWSGMCMC를 이용한 베이지안 전이 네트워크 토픽 모형 추론」 · 2026.11 발표</span></dd></div>
           <div><dt>2026</dt><dd><b>한국자료분석학회 하계학술발표대회 포스터논문 장려상</b><span>Fixed-K Shrinkage BNTM Inference with AWSGLD · 김다연, 전수영 · KDAS 발표 26-30호</span></dd></div>
+          <div><dt>2024.12 – 2025.01</dt><dd><b>UNLV 해외연수 수료, CES 2025 참관</b><span>University of Nevada, Las Vegas · 4주 · AI+IoT 실습과 영어 Communication 과정 · CES 2025에서 온디바이스 AI 기술 조사</span></dd></div>
           <div><dt>2023.12 – 2024.04</dt><dd><b>JERESFARM 데이터 분석 인턴</b><span>스마트팜 도메인 · 팀 2명 · 센서 데이터 시계열 분석 및 공공 데이터 기반 작물 분류</span></dd></div>
           <div><dt>2023</dt><dd><b>고려대학교 통계학술제 최우수상</b><span>택시 수요 분석을 통한 택시 서비스 개선 방안 마련 · 빅데이터사이언스학부 2023학년도 2학기</span></dd></div>
           <div><dt>2023</dt><dd><b>미래모빌리티 및 세종지역혁신 아이디어 공모전 장려상</b><span>Smart Green-STOP · 친환경 스마트 정류소 · 팀 2명, 아이디어 공동 기획, 3D 구현 · 고려대학교 세종캠퍼스 RIS자율주행사업단</span></dd></div>
@@ -803,7 +804,7 @@ const CATMAP={field:{n:'실무'},stat:{n:'통계·ML'},nlp:{n:'NLP·LLM'},db:{n:
 const PAPERS=[
  {st:'pend', who:'석사 · 2027', tag:'학위논문', t:'AWSGMCMC를 이용한 베이지안 전이 네트워크 토픽 모형 추론',
   src:'고려대학교 석사학위논문 · 지도교수 전수영 · 2026.11.30 발표 · 2027.02 학위 예정',
-  p:'문장 사이 토픽 전이를 K×K 방향성 전이행렬로 추정하는 베이지안 토픽 모형 2개를 제안하고, 연속 모수를 적응적 가중 확률적 경사 MCMC(AWSGMCMC)로 추론. 연구 1(Y-TNTM + AWSGLD): 임베디드 분야 논문 초록 114,066건 · 미국 특허 21,028건에서 문서 완성 perplexity 최저(논문 Y-TNTM 1172 · HTMM 1223 · LDA 2149), 전이 구조 변수로 3년 뒤 성장 토픽을 AUC 논문 0.876 · 특허 0.746로 예측. 연구 2(BNTM + AWSGHMC): 모의 환경 5종 · 10개 시드 모두에서 활성 토픽 수를 정확히 복원한 유일한 샘플러, 실데이터 문서 완성 perplexity FAERS 32.13(HTMM 54.99 · LDA 78.23) · NTSB 472.1(498.5 · 1,090.7).',
+  p:'문장 사이 토픽 전이를 K×K 방향성 전이행렬로 추정하는 베이지안 토픽 모형 2개를 제안하고, 연속 모수를 적응적 가중 확률적 경사 MCMC(AWSGMCMC)로 추론. 연구 1(Y-TNTM + AWSGLD): 임베디드 분야 논문 초록 114,066건 · 미국 특허 21,028건에서 문서 완성 perplexity 최저(논문 Y-TNTM 1172 · HTMM 1223 · LDA 2149), 전이 구조 변수로 3년 뒤 성장 토픽을 AUC 논문 87.6% · 특허 74.6%로 예측. 연구 2(BNTM + AWSGHMC): 모의 환경 5종 · 10개 시드 모두에서 활성 토픽 수를 정확히 복원한 유일한 샘플러, 실데이터 문서 완성 perplexity FAERS 32.13(HTMM 54.99 · LDA 78.23) · NTSB 472.1(498.5 · 1,090.7).',
   meth:'Y-TNTM · BNTM · AWSGLD · AWSGHMC · MH-Gibbs · Logistic-Normal · 축소 사전분포',
   go:'#/p/bntm'},
  {st:'ok', who:'제1저자 · 2026', tag:'게재', t:'AWSGLD를 이용한 전이 네트워크 토픽 모델 추론',
@@ -1533,7 +1534,7 @@ const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 �
  "db": "요구사항 7개 항목을 4개 릴레이션으로 설계하고 삽입 · 갱신 · 삭제 연산으로 정규화 조건을 확인, PHP 웹 화면과 연동",
  "deliv": "2022 식품소비행태조사 6,366명으로 식사 방법별 건강 오즈비를 추정해 단체급식 1.25 · 일반식당 1.19 · 집밥 1.14 · 배달 0.80을 밝히고, 배달 빈도가 높아도 식생활 역량이 높은 군집이 더 건강함을 확인 · 과목 A+",
  "dorm": "수용률 · 이익률 지표를 정의해 대학 기숙사를 4개 운영 유형으로 분류하고 유형별 특징 · 6개 개선안을 제시, 공모전 본선 진출(수상 없음)",
- "emerg": "논문 초록 114,066건 · 미국 특허 21,028건(BigQuery SQL로 직접 추출)으로 3년 뒤 성장할 기술 토픽을 예측해 AUC 논문 0.876 · 특허 0.746, 문서 완성 perplexity는 Y-TNTM 1172로 HTMM 1223 · LDA 2149보다 낮고, 성장 이유를 토픽 전이로 설명",
+ "emerg": "논문 초록 114,066건 · 미국 특허 21,028건(BigQuery SQL로 직접 추출)으로 3년 뒤 성장할 기술 토픽을 예측해 AUC 논문 87.6% · 특허 74.6%, 문서 완성 perplexity는 Y-TNTM 1172로 HTMM 1223 · LDA 2149보다 낮고, 성장 이유를 토픽 전이로 설명",
  "farm": "1. 생장 영향 인자 분석(VAR, VECM, Granger 인과검정, Lasso로 센서 변수 29개 → 17개), 2. 딸기 데이터 수집 설계(생육조사 20항목, 36개체), 3. 후속 작물 추천 머신러닝(공공 데이터 82.7만 행, LightGBM 예측 정확도(F1) 81%)",
  "gan": "한글 75,000장과 직접 쓴 210자로 데이터셋을 만들고 pix2pix 기반 GAN을 설계, RoboDK로 로봇팔 글씨 쓰기 시도",
  "lora": "자율주행 판단을 설명하는 정확 · 일관된 실시간 응답을 목표로 LoRA FT-Driver(Phi-4-mini 3.8B, 파라미터 0.01% 학습)를 제안해 RAG 대비 ROUGE-1 0.0888 → 0.1495(68.4%↑), 교통법규 위반 분류 Accuracy RAG 최고 0.540 → 0.745",
@@ -1545,7 +1546,7 @@ const OUTC={"sosang": "멀티에이전트 12개와 RDF 온톨로지 · 규칙 �
  "std": "LLM이 만든 메타데이터를 국제 표준으로 정규화해 표준 적합률 48.4% → 91.4%(43.0%p↑), 상호운용성 80.3%, 정규화 후에도 추천 성능 6개 지표가 유의하게 떨어지지 않음(p > 0.05)",
  "taxi": "공공 데이터 6종을 직접 구해 활용하고 서울 25개 자치구를 8개 유형 중 6개 유형에 배정한 뒤 공차율 웹을 만들어 택시 서비스 개선 방향을 정리, 통계학술제 최우수상",
  "tbt": "미국 Federal Register 규제 원문에 AWSGLD-TNTM을 적용해 LDA 대비 Topic Coherence 0.42 → 0.5743(약 37%↑), 규제 흐름을 3단계로 정리"};
-const KPI={sosang:'정답 일치율 42% → 75% · 오판정 없음',store:'페이지 55개 · 3일 만에 구축',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a00.876 · 특허\u00a00.746',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM 예측 정확도(F1) 학습 84% · 테스트 81%',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
+const KPI={sosang:'정답 일치율 42% → 75% · 오판정 없음',store:'페이지 55개 · 3일 만에 구축',rain:'강수확률 70%↑일 때 비 올 확률 0.82~0.95(10시간 예보)',emerg:'AUC 논문\u00a087.6% · 특허\u00a074.6%',farm:'검정으로 데이터 한계 확인 · 센서 설계 제안',crop:'LightGBM 예측 정확도(F1) 학습 84% · 테스트 81%',bntm:'perplexity HTMM\u00a054.99\u00a0→\u00a0BNTM\u00a032.13',
  lora:'ROUGE-1 RAG\u00a00.0888\u00a0→\u00a0LoRA\u00a00.1495',sgmcmc:'BEV AP Adam\u00a065.15 · SGHMC\u00a049.59',taxi:'통계학술제 최우수상',gstop:'아이디어 공모전 장려상',
  dorm:'운영 유형 4분류 · 공모전 본선 진출',tbt:'Topic Coherence LDA\u00a00.42\u00a0→\u00a00.5743',sony:'답변마다 출처 페이지 반환',
  std:'표준 적합률 48.4%\u00a0→\u00a091.4%',cag:'BLEU-1\u00a00.235\u00a0→\u00a00.600 · TER\u00a0318.7\u00a0→\u00a076.9',gan:'한글 75,000장 사전학습',
@@ -1588,12 +1589,12 @@ const FIGS={
 const ROLES={
  '':   {title:'Data Scientist · ML Researcher', card:'종합',
         claim:'Python, R, SQL을 기반으로 새 토픽 모델 · 샘플러를 설계하고 예측 · 통계 · 머신러닝 분석을 수행해 온 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 임베디드 기술 성장 예측 | AUC 논문 0.876 · 특허 0.746','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 3. 3D 객체 탐지 SGMCMC 적용 | SGMCMC 3종 직접 구현 · SGNHT 기울기 폭발 진단','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음']],
+        ev:[['경험 1. 새 토픽 모델(BNTM) 설계 · 모의실험 데이터 생성 | perplexity 41.6% 감소 · 토픽 수 정확 복원','기존 토픽 모델의 한계를 보완한 새 모델 BNTM과 샘플러 AWSGHMC를 직접 설계하고 정답을 아는 모의실험 데이터 환경 5종을 생성해 검증. 실데이터(FAERS) 문서 완성 perplexity HTMM 54.99 → BNTM 32.13, 정답 20토픽 환경의 추정 토픽 수 SGHMC 15.4개 → AWSGHMC 20.0개(SCI급 투고 예정 · 선행 AWSGLD 버전 포스터논문 장려상)'],['경험 2. 임베디드 기술 성장 예측 | AUC 논문 87.6% · 특허 74.6%','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 3. 3D 객체 탐지 SGMCMC 적용 | SGMCMC 3종 직접 구현 · SGNHT 기울기 폭발 진단','KITTI · PointPillars에서 SGLD · SGHMC · SGNHT를 직접 구현해 Adam · SGD와 같은 조건으로 비교, SGMCMC 중에서는 SGHMC가 가장 높음']],
         fig:['bntm_k','tntm_auc'], figt:'투고 예정 논문 2편의 결과',
         feat:['bntm','emerg','sgmcmc'], res:'resume-ai.pdf', car:'career-ai.pdf'},
  'ds': {title:'Data Scientist', card:'Data Scientist',
         claim:'Python, SQL, R을 활용한 데이터 전처리 · 통계 분석 및 예측 모델 연구 경험을 갖춘 빅데이터사이언스 석사과정 지원자입니다.',
-        ev:[['경험 1. 임베디드 기술 성장 예측 | AUC 논문 0.876 · 특허 0.746','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 2. JERESFARM 데이터 분석 인턴 | 시계열 분석 · 수집 설계 · 후속 작물 추천 예측 정확도(F1) 81%','1. 센서 29개와 생장 데이터로 VAR, VECM, Granger 인과검정과 Lasso 변수 선택(29개 → 17개), 2. 딸기 생육조사 20항목, 36개체 수집 기준 설계, 3. 공공 데이터 82.7만 행으로 후속 작물 추천 모델(LightGBM 예측 정확도(F1) 81%)'],['경험 3. 서울시 택시 수요 · 공급 분석 | 통계학술제 최우수상','공공 데이터 6종으로 25개 자치구를 8개 유형 중 6개 유형에 배정하고 공차율 웹과 택시 서비스 개선 방향 제시']],
+        ev:[['경험 1. 임베디드 기술 성장 예측 | AUC 논문 87.6% · 특허 74.6%','Google BigQuery에서 SQL로 미국 특허 21,028건을, OpenAlex에서 논문 초록 114,066건을 직접 추출해 3년 뒤 성장할 기술 토픽 예측'],['경험 2. JERESFARM 데이터 분석 인턴 | 시계열 분석 · 수집 설계 · 후속 작물 추천 예측 정확도(F1) 81%','1. 센서 29개와 생장 데이터로 VAR, VECM, Granger 인과검정과 Lasso 변수 선택(29개 → 17개), 2. 딸기 생육조사 20항목, 36개체 수집 기준 설계, 3. 공공 데이터 82.7만 행으로 후속 작물 추천 모델(LightGBM 예측 정확도(F1) 81%)'],['경험 3. 서울시 택시 수요 · 공급 분석 | 통계학술제 최우수상','공공 데이터 6종으로 25개 자치구를 8개 유형 중 6개 유형에 배정하고 공차율 웹과 택시 서비스 개선 방향 제시']],
         fig:['tntm_auc','std_fit'], figt:'예측 모형 · 데이터 품질 결과',
         feat:['emerg','farm','taxi'], res:'resume-ds.pdf', car:'career-ds.pdf'},
  'ml': {title:'ML Researcher · Applied Scientist', card:'ML Researcher',
