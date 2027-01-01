@@ -313,7 +313,15 @@ html{scrollbar-color:var(--base-2) var(--bg)}
 .tbl td{padding:15px 16px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:var(--ink-2)}
 .tbl td:first-child{color:var(--ink);font-weight:600}
 .tbl td.k{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
-.tbl td.pi{color:var(--acc-ink);font-weight:650}
+.tbl td.pi{color:var(--acc-ink);font-weight:700}
+.ref .key{margin-top:12px;padding:10px 14px;background:var(--acc-soft);border-radius:8px;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--acc-ink);max-width:46em}
+.ref .pts{margin:10px 0 0;padding-left:1.1em;font-size:15px;color:var(--ink-2);line-height:1.7;max-width:46em}
+.ref .pts li{margin-top:3px}
+.pc .kpi{color:var(--acc-ink);font-weight:700;font-size:14px}
+.badges{display:flex;gap:12px;margin-top:16px;max-width:680px}
+.badges .plate{margin:0;overflow:hidden;border-radius:6px}
+.badges img{display:block;width:100%;height:100%;object-fit:cover}
+
 .tbl a{transition:color .2s ease}
 @media (hover:hover) and (pointer:fine){.tbl a:hover{color:var(--ink)}}
 
@@ -673,8 +681,10 @@ p,li,dd,figcaption{text-wrap:pretty}
             <tr><td>컨퍼런스</td><td>CES 2025(미국 라스베이거스), AI EXPO KOREA 2026, SK AI SUMMIT 2025, LG SDC 2025, GENCON 2025, i-FORUM 2025, 서울메타위크 2025(METACON)</td></tr>
           </tbody>
         </table>
-        <div class="plate" style="margin-top:16px"><img src="../assets/img/conference-badges.jpg" width="1600" height="952" loading="lazy" decoding="async" alt="학회와 컨퍼런스 참관 명찰 10개" style="display:block;width:100%;height:auto"></div>
-        <div class="plate" style="margin-top:16px;max-width:300px"><img src="../assets/img/ces-badge.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="CES 2025 참관 명찰" style="display:block;width:100%;height:auto"></div>
+        <div class="badges">
+          <div class="plate" style="flex:1600 1 0"><img src="../assets/img/conference-badges.jpg" width="1600" height="952" loading="lazy" decoding="async" alt="학회와 컨퍼런스 참관 명찰 10개"></div>
+          <div class="plate" style="flex:714 1 0"><img src="../assets/img/ces-badge.jpg" width="714" height="952" loading="lazy" decoding="async" alt="CES 2025 참관 명찰"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -716,7 +726,6 @@ p,li,dd,figcaption{text-wrap:pretty}
     <div class="wrap sgrid">
       <div class="sh">
         <h2>이력</h2>
-        <p style="margin-top:14px">현재 BNTM 확장 연구 진행 중</p>
       </div>
       <div class="sb tline">
         <dl class="dl">
@@ -804,28 +813,38 @@ const CATMAP={field:{n:'실무'},stat:{n:'통계·ML'},nlp:{n:'NLP·LLM'},db:{n:
 
 const PAPERS=[
  {st:'pend', who:'석사 · 2027', tag:'학위논문', t:'AWSGMCMC를 이용한 베이지안 전이 네트워크 토픽 모형 추론',
+  k:'3년 뒤 성장 기술 토픽 예측 AUC 논문 87.6% · 특허 74.6%',
+  b:['문장 사이 토픽 전이를 추정하는 베이지안 토픽 모형 2개(Y-TNTM, BNTM)를 제안하고 AWSGMCMC로 추론','연구 1: 논문 초록 114,066건 · 미국 특허 21,028건에서 문서 완성 perplexity 최저 (Y-TNTM 1172 · HTMM 1223 · LDA 2149)','연구 2: 모의 환경 5종 · 시드 10개 모두에서 활성 토픽 수를 정확히 복원한 유일한 샘플러. 실데이터 perplexity FAERS 32.13(HTMM 54.99) · NTSB 472.1(HTMM 498.5)'],
   src:'고려대학교 석사학위논문 · 지도교수 전수영 · 2026.11.30 발표 · 2027.02 학위 예정',
   p:'문장 사이 토픽 전이를 K×K 방향성 전이행렬로 추정하는 베이지안 토픽 모형 2개를 제안하고, 연속 모수를 적응적 가중 확률적 경사 MCMC(AWSGMCMC)로 추론. 연구 1(Y-TNTM + AWSGLD): 임베디드 분야 논문 초록 114,066건 · 미국 특허 21,028건에서 문서 완성 perplexity 최저(논문 Y-TNTM 1172 · HTMM 1223 · LDA 2149), 전이 구조 변수로 3년 뒤 성장 토픽을 AUC 논문 87.6% · 특허 74.6%로 예측. 연구 2(BNTM + AWSGHMC): 모의 환경 5종 · 10개 시드 모두에서 활성 토픽 수를 정확히 복원한 유일한 샘플러, 실데이터 문서 완성 perplexity FAERS 32.13(HTMM 54.99 · LDA 78.23) · NTSB 472.1(498.5 · 1,090.7).',
   meth:'Y-TNTM · BNTM · AWSGLD · AWSGHMC · MH-Gibbs · Logistic-Normal · 축소 사전분포',
   go:'#/p/bntm'},
  {st:'ok', who:'제1저자 · 2026', tag:'게재', t:'AWSGLD를 이용한 전이 네트워크 토픽 모델 추론',
+  k:'토픽 다양성 0.96(SGD 0.48) · 잡음 단어 50개 조건 perplexity는 SGLD보다 약 8배 낮음',
+  b:['TNTM 추론을 확률적 기울기 표본추출(AWSGLD)로 바꿔, 잡음이 있는 텍스트에서도 토픽 전이 구조를 안정적으로 추정','IMDB 리뷰 1,000문장의 각 문장에 무작위 단어를 0 · 50 · 100개 넣어 실험'],
   src:'한국자료분석학회지 28(1), 109–121',
   p:'TNTM 추론을 확률적 기울기 표본추출로 바꿔 잡음이 있는 텍스트에서도 안정적이고 해석 가능한 토픽 전이 구조를 추정하는 방법을 제안(문장 토픽은 MH-Gibbs, 전이행렬 · 단어 분포는 AWSGLD). IMDB 리뷰 1,000문장의 각 문장에 무작위 단어를 0 · 50 · 100개 넣은 실험에서 SGD는 토픽 다양성 0.48(토픽 절반 중복), AWSGLD와 SGLD는 0.96이었고, 단어 50개 조건의 perplexity는 SGLD보다 약 8배 낮음(m=30).',
   meth:'TNTM · AWSGLD · SGMCMC · PyTorch',
   doi:'10.37727/jkdas.2026.28.1.109',
   go:'https://doi.org/10.37727/jkdas.2026.28.1.109'},
  {st:'ok', who:'제1저자 · 2025', tag:'게재', t:'자율주행 도메인에서 LoRA 기반 sLLM 파인튜닝 연구',
+  k:'RAG 대비 ROUGE-1 0.0888 → 0.1495 · 교통법규 위반 분류 정확도 54.0% → 74.5%',
+  b:['자율주행 차량의 판단을 사람이 이해할 수 있게 설명하는 실시간 응답 시스템이 목표','3.8B sLLM에 LoRA를 적용한 LoRA FT-Driver 제안, 전체 파라미터의 약 0.01%만 학습'],
   src:'한국자료분석학회지 27(3), 769–780',
   p:'자율주행 차량의 판단을 사람이 이해할 수 있게 설명하는 정확하고 일관된 실시간 응답 시스템을 목표로, 3.8B sLLM에 LoRA를 적용한 LoRA FT-Driver를 제안. 전체 파라미터의 약 0.01%만 학습해 RAG(k=1) 대비 ROUGE-1 0.0888 → 0.1495, 교통법규 위반 분류 Accuracy RAG 최고 0.540 → 0.745.',
   meth:'LoRA · Phi-4-mini(3.8B) · RAG · PyTorch',
   doi:'10.37727/jkdas.2025.27.3.769',
   go:'#/p/lora'},
  {st:'pend', who:'제1저자 · 2026', tag:'투고 예정', t:'Fixed-K Shrinkage Bayesian Transition Network Topic Model with AWSGHMC Inference',
+  k:'모의실험 5종 · 실데이터 2종에서 문서 완성 perplexity 최저, 토픽 수 정확 복원',
+  b:['문장 순서가 있는 텍스트를 LDA · HTMM보다 잘 설명하는 새 모델 BNTM을 직접 설계','멀티모달 사후분포를 안정적으로 추정하는 샘플러 AWSGHMC 제안','직접 설계한 모의실험과 실데이터(FAERS · NTSB)로 검증'],
   src:'SCI급 학술지 투고 예정 · Kim, D. & Cheon, S. · 학위논문 연구 2',
   p:'목표는 두 가지. ① 문장 순서가 있는 텍스트를 기존 토픽 모델(LDA · HTMM)보다 잘 설명하는 새 모델(BNTM) 직접 설계 ② 멀티모달 사후분포를 안정적으로 추정하는 샘플러(AWSGHMC). 직접 설계한 모의실험 5종과 실데이터 2종(FAERS · NTSB)에서 BNTM이 문서 완성 perplexity 최저, AWSGHMC가 최저 에너지 도달 · 토픽 수 정확 복원.',
   meth:'BNTM · AWSGHMC · Logistic-Normal · Sparse Prior · PyTorch',
   go:'#/p/bntm'},
  {st:'pend', who:'제1저자 · 2026', tag:'투고 예정', t:'전이 네트워크 토픽 모델을 이용한 임베디드 기술의 성장 예측',
+  k:'3년 뒤 성장 기술 토픽 예측 AUC 논문 87.6% · 특허 74.6%',
+  b:['논문 초록 114,066건과 미국 특허 21,028건에서 3년 뒤 성장할 기술 토픽을 예측','데이터 변수 14개와 Y-TNTM 전이 구조 변수 8개로 만든 로지스틱 회귀, 과거 자료만으로 학습해 평가'],
   src:'투고 예정 · Kim, D. & Cheon, S. · 학위논문 연구 1',
   p:'논문 초록 114,066건과 미국 특허 21,028건에서 3년 뒤 성장할 기술 토픽을 예측. 데이터 변수 14개(비중 · 확산 · 인용 · 저자)와 Y-TNTM 전이 구조 변수 8개로 만든 로지스틱 회귀 모형이 과거 자료만으로 학습하는 평가에서 AUC 논문 87.6%, 특허 74.6%.',
   meth:'Y-TNTM · AWSGLD · L2 로지스틱 회귀 · rolling-origin 평가',
@@ -1182,7 +1201,8 @@ gstop:{
     '실제 사례를 정류장 기능으로 옮겨 적용했습니다. 대전 유성구 스마트 경로당의 헬스케어 키오스크, 성동구 소형 스마트쉼터, 차량 하중으로 발전하는 도로용 압전 하베스팅 실증 자료를 참고했습니다.',
     '팀 2명이 아이디어를 함께 기획했고, 저는 기능 배치를 보여 주는 정류장 3D 이미지 구현을 맡았습니다.',
     '아이디어 제안 단계의 결과물입니다. 실제 구현이나 수치 검증은 하지 않았습니다.'],
- panel:`<div class="plate"><img src="${A}img/gstop-overview.jpg" loading="lazy" decoding="async" alt="정류장 3D 이미지 위에 에너지, 정류장 기능, 부가서비스 구성을 표시한 개요"></div>
+ panel:`<div class="plate"><img src="${A}img/gstop-3d.jpg" loading="lazy" decoding="async" alt="직접 구현한 친환경 스마트 정류소 3D 이미지"></div>
+  <div class="plate"><img src="${A}img/gstop-overview.jpg" loading="lazy" decoding="async" alt="정류장 3D 이미지 위에 에너지, 정류장 기능, 부가서비스 구성을 표시한 개요"></div>
   <div class="plate"><img src="${A}img/gstop-station.jpg" loading="lazy" decoding="async" alt="지능형 CCTV와 온도 및 공기 정화 시스템 설명"></div>
   <div class="plate"><img src="${A}img/gstop-kiosk.jpg" loading="lazy" decoding="async" alt="키오스크와 교통정보시스템 설명"></div>
   <div class="plate"><img src="${A}img/gstop-energy.jpg" loading="lazy" decoding="async" alt="압전 하베스팅 에너지와 태양광 에너지 설명"></div>`},
@@ -1503,7 +1523,7 @@ const FEAT=[
 
 const AV_ITEMS=[
  {g:'perc', id:'sgmcmc', tag:'3D object detection', title:'3D 객체 탐지 최적화를 위한 SGMCMC 기법 적용 (KITTI · PointPillars)',
-  line:'KITTI 라이다 점구름 · OpenPCDet · PointPillars · CUDA 환경을 고정하고 SGMCMC 3종을 Adam · SGD와 같은 조건(80 epoch)에서 비교. BEV AP Adam 65.15%, SGHMC 49.59%로 SGMCMC 중 최고'},
+  line:'KITTI LiDAR 포인트 클라우드 · OpenPCDet · PointPillars · CUDA 환경을 고정하고 SGMCMC 3종을 Adam · SGD와 같은 조건(80 epoch)에서 비교. BEV AP Adam 65.15%, SGHMC 49.59%로 SGMCMC 중 최고'},
  {g:'sim', id:'bntm', tag:'모의 데이터 생성 · 시나리오 설계', title:'직접 설계한 모의실험 데이터 · 환경 5종',
   line:'정답 토픽 · 전이 · 비중을 아는 데이터를 생성 — 기본 · 초과 용량 · 다수 토픽 · 소표본 · 대규모(문서 10,000건) 5종, K_true 8~40. 멀티모달 사후분포를 의도적으로 만들어 로컬 트랩을 재현하고, 모든 환경에서 10개 seed 정확 복원을 확인한 뒤 실데이터에 적용'},
  {g:'fm', id:'lora', tag:'주행 도메인 평가', title:'BDD-X 주행 설명 주석 기반 sLLM 파인튜닝 vs 검색 증강 비교',
@@ -1724,7 +1744,7 @@ const DTYPES=[
  {g:'text',n:'텍스트 · 문서',s:'논문 · 특허 · 규제 문서 · 사고 보고서 · 설명서',items:[
   ['논문 초록','OpenAlex · 2002–2025 · 972,092문장','114,066','건','emerg'],['미국 특허','Google BigQuery · 524,424문장','21,028','건','emerg'],
   ['자율주행 상황 설명 주석','BDD-X · 주행 장면별 행동 · 이유 설명','26,228','개','lora'],['지원사업 공고','중기부 · 기업마당 · 첨부 115개 · 약 74만 자','57','건','sosang'],['법령 조문','국가법령정보센터 · 21종','1,512','개','sosang'],['이상반응 · 사고 보고서','FAERS 이상반응 · NTSB 사고 서술문','','','bntm'],['미국 규제 문서','Federal Register','160','건','tbt'],['제품 설명서 PDF','SONY 카메라 · 헤드폰 · 스피커','7','종','sony']]},
- {g:'video',n:'이미지 · 라이다',s:'3D 점구름 · 글자 이미지',items:[['라이다 점구름','KITTI 3D 객체 탐지','','','sgmcmc'],['한글 글자 이미지','폰트 25종 · 128×256px','75,000','장','gan']]},
+ {g:'video',n:'이미지 · 라이다',s:'3D 포인트 클라우드 · 글자 이미지',items:[['LiDAR 포인트 클라우드','KITTI 3D 객체 탐지','','','sgmcmc'],['한글 글자 이미지','폰트 25종 · 128×256px','75,000','장','gan']]},
  {g:'table',n:'표 · 공공데이터',s:'공시 · 행정 · 기상 · 메타데이터',items:[
   ['기상청 강수 예보','강수확률 · 실제 강수 유무 · 2023','약 18만','건','rain'],['서울시 택시 공공데이터','6종 활용 · 25개 자치구','','','taxi'],
   ['LLM 생성 영화 메타데이터','Netflix · LLMRec','17,366','건','std'],['교통법규 분류 데이터','Traffic violations','약 7만','건','lora'],
@@ -1755,7 +1775,7 @@ function paperHTML(x){
     <p class="st">${pend?esc(x.tag):'게재 '+yr}<small>${esc(x.who.replace(/ · \d{4}$/,''))}</small></p>
     <div><h3><a class="tl" href="${x.go}"${x.go.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(x.t)}</a></h3>
       <p class="src">${esc(x.src)}</p>
-      <p class="ab">${esc(x.p)}</p>
+      ${x.k?`<p class="key">${esc(x.k)}</p><ul class="pts">${x.b.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:`<p class="ab">${esc(x.p)}</p>`}
       <p class="mt"><span>방법 · ${esc(x.meth)}</span>${x.doi?`<a class="tl" href="https://doi.org/${x.doi}" target="_blank" rel="noopener">DOI ${x.doi}</a>`:''}</p></div>
   </article>`;
 }
